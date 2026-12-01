@@ -79,10 +79,10 @@
     "@smithy/types" "^4.20.0"
     tslib "^2.6.2"
 
-"@aws-sdk/client-ecs@3.1182.0":
-  version "3.1182.0"
-  resolved "https://registry.yarnpkg.com/@aws-sdk/client-ecs/-/client-ecs-3.1182.0.tgz#6f1f2f8f439c1e6195e966728de1edb58f17d075"
-  integrity sha512-MmDlC+O9w+WJiYu6cfMnohQibjoL+Td5yIg9N5aWI2M0sEscJOddrPWLA+aGEUNjDS5zfTZlphS6eEz5jFFuDg==
+"@aws-sdk/client-ecs@3.1183.0":
+  version "3.1183.0"
+  resolved "https://registry.yarnpkg.com/@aws-sdk/client-ecs/-/client-ecs-3.1183.0.tgz#06e888a90b448dd468be1fb31994688790660f1d"
+  integrity sha512-KI9LsQrl3XZMuY4jsvOpVm970F48+Naohv2d2eEpxZhQKVk+pHL8vJDaumRqQNAhgi8ZCkjT53X3XeMjTNmIcQ==
   dependencies:
     "@aws-sdk/core" "^3.981.2"
     "@aws-sdk/credential-provider-node" "^3.972.100"
@@ -94,9 +94,9 @@
     tslib "^2.6.2"
 
 "@aws-sdk/client-s3@^3.32.0":
-  version "3.1182.0"
-  resolved "https://registry.yarnpkg.com/@aws-sdk/client-s3/-/client-s3-3.1182.0.tgz#1c234b57193c5811b0a3ec0f372150dce23ec2d0"
-  integrity sha512-Q7/gY5zuFd3/J7WVlivzVNYP9WHcbKVbsAT4rpoF8H2QAEnVfDoBMKth5i8hXQ/WkVJ9M8Obs1Zt6VaCYbaloQ==
+  version "3.1183.0"
+  resolved "https://registry.yarnpkg.com/@aws-sdk/client-s3/-/client-s3-3.1183.0.tgz#d78be3f0757477a28dd3e273256df1ecfd5d6f34"
+  integrity sha512-xKt74HAAMmqsQxLZVkQTwH55+ctLWsrpoKp05SPM2ZEBK5s3splXrUUQlwBpM+KMlxk1JktPdMy3e4N2rGz49A==
   dependencies:
     "@aws-sdk/checksums" "^3.1002.7"
     "@aws-sdk/core" "^3.981.2"
@@ -259,9 +259,9 @@
     tslib "^2.6.2"
 
 "@aws-sdk/s3-request-presigner@^3.32.0":
-  version "3.1182.0"
-  resolved "https://registry.yarnpkg.com/@aws-sdk/s3-request-presigner/-/s3-request-presigner-3.1182.0.tgz#927495afd6ad622895fbb49051f900050c63de25"
-  integrity sha512-13MtTPN/Ot++nCfvbFo/FQWEpnNVCdn+3W/kEwbvXYtkJkYtSgrnW499VQBOLYCnVNjC2JW5nLA6r1WZpPFGjg==
+  version "3.1183.0"
+  resolved "https://registry.yarnpkg.com/@aws-sdk/s3-request-presigner/-/s3-request-presigner-3.1183.0.tgz#912feef875538bb959fcf2efe8e5e7600fa3b1d3"
+  integrity sha512-iIoHPtiIVrwcKhUV5DxFWPclNLLj1t+mJYM8NKGQIwJm/kLEz0eAgwfVdiFfpdN0frHAdYiIqBYZyXs/1LjJXw==
   dependencies:
     "@aws-sdk/core" "^3.981.2"
     "@aws-sdk/signature-v4-multi-region" "^3.996.52"
