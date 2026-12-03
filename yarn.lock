@@ -4064,9 +4064,9 @@
     internmap "2.0.3"
 
 "@whiskeysockets/baileys@^7.0.0-rc.9":
-  version "7.0.0"
-  resolved "https://registry.yarnpkg.com/@whiskeysockets/baileys/-/baileys-7.0.0.tgz#862a8604d239c3d08767b877fa3f09f2a7a4482b"
-  integrity sha512-Qk/xNFqThnHhoaJamfIfz68GGDs2xcO34fC6U/+puLR7z+3xQCOBVOI0SPQ+Kck2ulLO2kMyS3Z4ksilss2D0Q==
+  version "7.0.1"
+  resolved "https://registry.yarnpkg.com/@whiskeysockets/baileys/-/baileys-7.0.1.tgz#ebf552f780fa32d496861b769a0a9714952e7c54"
+  integrity sha512-/vQRGotMr9YprrKAYg3pBaGcWZIqhkiGP262aOOaRrsw22SrC/hCBXoBu3k6bCbKGi05FLqJcvqH6Ao0wymNZA==
   dependencies:
     "@cacheable/node-cache" "^1.4.0"
     "@hapi/boom" "^9.1.3"
