@@ -7930,10 +7930,10 @@ mongodb-connection-string-url@^7.0.1:
     "@types/whatwg-url" "^13.0.0"
     whatwg-url "^14.1.0"
 
-mongodb-memory-server-core@11.4.0:
-  version "11.4.0"
-  resolved "https://registry.yarnpkg.com/mongodb-memory-server-core/-/mongodb-memory-server-core-11.4.0.tgz#c859b64c355d1c54e52812d43ae0978a6547539a"
-  integrity sha512-I4pmBybIQeTzeIfVO/CGyrgqVMZM/rBeYSvVgJTcYD9W+AUj4G8vNHvTPyX89/qI1ip1GiQoaqZxySylRbBHxQ==
+mongodb-memory-server-core@11.5.0:
+  version "11.5.0"
+  resolved "https://registry.yarnpkg.com/mongodb-memory-server-core/-/mongodb-memory-server-core-11.5.0.tgz#c8bddb60ab0f76efb39e53ba43e6194765eedf04"
+  integrity sha512-pxZhfIe5mLdQM4Jfo2LLd98vgYftI4g+lfjPmpFjz1cb2F8rMdlQNWSJkrqnMltU25FaLuMqIps0x22AincK2A==
   dependencies:
     async-mutex "^0.5.0"
     camelcase "^6.3.0"
@@ -7948,12 +7948,12 @@ mongodb-memory-server-core@11.4.0:
     tslib "^2.9.1"
     yauzl "^3.4.0"
 
-mongodb-memory-server@11.4.0:
-  version "11.4.0"
-  resolved "https://registry.yarnpkg.com/mongodb-memory-server/-/mongodb-memory-server-11.4.0.tgz#a137eb535fcac204a12efc60340391b1cfa8f491"
-  integrity sha512-yi/NFqse40EcRkCLMp+jPiPvGdDwFSRHQdIT7SfA/JPdg5avl7Gj36/0CCMp8NoVfr2bOMi5dwGQI0aeSdR4AQ==
+mongodb-memory-server@11.5.0:
+  version "11.5.0"
+  resolved "https://registry.yarnpkg.com/mongodb-memory-server/-/mongodb-memory-server-11.5.0.tgz#88087d61068052b37000401280d8b4e480ac35bf"
+  integrity sha512-UT/tFAoeDW2TTK3/QX4SW2Uw2+5bGUWrKhFB6IrcZQ18A/Z7KJNGTYlK1LobQ1rPakQr8VsRARqgTq9XnTnNBA==
   dependencies:
-    mongodb-memory-server-core "11.4.0"
+    mongodb-memory-server-core "11.5.0"
     tslib "^2.9.1"
 
 mongodb@~7.5.0:
