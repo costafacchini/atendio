@@ -89,7 +89,7 @@
     "express-rate-limit": "8.7.6",
     "express-validator": "7.3.2",
     "fishery": "2.4.0",
-    "helmet": "8.3.1",
+    "helmet": "9.0.0",
     "http-errors": "2.0.1",
     "ioredis": "^6.0.0",
     "isomorphic-fetch": "3.0.0",
