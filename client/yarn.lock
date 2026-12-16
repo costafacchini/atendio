@@ -1914,9 +1914,9 @@ supports-preserve-symlinks-flag@^1.0.0:
   integrity sha512-ot0WnXS9fgdkgIcePe6RHNk1WA8+muPa6cSjeR3V8K27q9BB1rTE3R1p7Hv0z1ZyAc8s6Vvv8DIyWf681MAt0w==
 
 tar@^8.0.0:
-  version "8.1.8"
-  resolved "https://registry.yarnpkg.com/tar/-/tar-8.1.8.tgz#8961e6a88a6def39bf9af3ab556028c979257461"
-  integrity sha512-VXHSeNtzzt82VTI7WeGKcCtH1KiYYYcGk6aghfJpVlIlqxzM6TV9oI7cgJede3gEOkUMDHXBQZ8vnvr7ztvSLw==
+  version "8.1.9"
+  resolved "https://registry.yarnpkg.com/tar/-/tar-8.1.9.tgz#15a6e2ee0e34ee1a6164e34cd855d9f927cabf21"
+  integrity sha512-Plyss5boVYRxjz6MJKWsEvXdCsIHqIheY/E/ZqbNIbsPhh0IBIvfumnSHzjeZT3tNV3k5+37+YR5sGoFi9ZIBg==
 
 tiny-case@^1.0.3:
   version "1.0.3"
