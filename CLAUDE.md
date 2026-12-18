@@ -127,6 +127,10 @@ Update `.agents/memory/preferences.md` when you learn how the user works.
 | `consolidate-memory` | manual | LLM-rewrites accumulated session docs into memory files. Merges learni |
 | `framework` | manual | Framework management — evolve, upgrade, memory, hooks, session, list,  |
 | `hooks` | manual | Manage Claude Code hook lifecycle — status, enable, disable, audit log |
+| `cross-family-review` | manual | >- |
+| `doctor` | manual | >- |
+| `review-mistakes` | manual | >- |
+| `secrets-hygiene` | manual | >- |
 
 ---
 

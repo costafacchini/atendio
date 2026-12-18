@@ -79,13 +79,13 @@ The hint becomes the summary headline. Use it to carry forward the most importan
 
 ## Auto-Suggest Hook (Claude Code only)
 
-The framework's `PostToolUse` hook (`template/.claude/hooks/post-tool-use.sh`) automatically tracks tool call count per session. When the count reaches **50**, it prints to the conversation:
+The framework's `PostToolUse` hook (`template/.claude/hooks/post-tool-use.sh`) reads the real context size (tokens) from the session transcript. When it reaches **150k tokens**, it adds this reminder to the model's context after the tool result (via the hook's `additionalContext` output; it is not printed in the terminal):
 
 ```
-Context pressure: 50 tool calls this session.
+Context pressure: about 150k tokens in context.
 Consider /strategic-compact at the next phase boundary.
 ```
 
-The reminder repeats every **10** calls after the threshold. The counter resets each hour (keyed by `YYYY-MM-DD-HH`), so it stays calibrated to active work blocks. The suggestion is advisory — you decide whether and when to compact.
+The reminder repeats every **50k** tokens of growth after the threshold, and starts over in a new session or after compaction. The figure comes from the transcript, which is written asynchronously, so it can trail by one turn. The suggestion is advisory — you decide whether and when to compact.
 
 The hook is wired via `settings.local.json` (see `scripts/hooks-admin.js` to enable). No additional configuration needed once the hooks are active.

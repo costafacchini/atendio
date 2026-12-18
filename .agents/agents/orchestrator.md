@@ -24,3 +24,9 @@ Team Lead / Coordinator
 - No two agents modify the same file simultaneously
 - Prefer smaller tasks over monolithic ones
 - Run pre-commit-check before any commit
+
+## Agent Depth and Scale (2026)
+
+- Sub-agents can recursively spawn sub-agents **up to 5 levels deep**. Use sparingly — deep trees are hard to debug. Max 2–3 levels for most workflows.
+- `/workflows` command (Claude Code v2.1.154+): orchestrate tens to hundreds of background agents dynamically. Use for parallelizable work across many files or tasks where individual agent coordination overhead is acceptable.
+- Prefer TaskCreate + named agents over anonymous sub-agents when you need to monitor progress or unblock stuck work.

@@ -32,10 +32,12 @@ Skip steps not relevant to this skill's scope.
 
 ## Instructions
 
-> **Before executing a plan with multiple tasks**, run `./scripts/wave-planner <slug>` to
-> identify which tasks can run in parallel. Tasks within the same wave have no mutual
-> dependencies and may be executed concurrently with agent teams. The output is also
-> written to `.plans/<slug>/waves.json` when the `--json` flag is passed.
+> **Before executing a plan with multiple tasks**, identify which tasks can run in parallel.
+> Tasks within the same wave have no mutual dependencies and may be executed concurrently
+> with agent teams. `./scripts/wave-planner <slug>` does this (add `--json` to also write
+> `.plans/<slug>/waves.json`), but it is a framework tool that `setup.sh` does not install:
+> copy it from the framework repo's `scripts/`. Without it, group the tasks by their
+> `**Depends On**:` lines: a task whose dependencies are all complete belongs to the next wave.
 
 ### Step 1: Load Plan State
 
