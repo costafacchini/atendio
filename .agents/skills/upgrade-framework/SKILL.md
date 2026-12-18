@@ -39,7 +39,7 @@ Consider offering when:
 
 | Path | Action |
 |------|--------|
-| `.agents/skills/` | **Overwrite** — framework-owned, no project customization |
+| `.agents/skills/` | **Overwrite** — unless `skills-lock.json` shows the installed copy diverged from the framework's canonical hash (see Step 2); a hash mismatch means confirm before overwriting that skill, never assume it's safe |
 | `.claude/skills/` | **Overwrite** — shim, always mirrors `.agents/skills/` |
 | `AGENTS.md` Skills table | **Additive only** — add new rows, never remove or edit existing |
 | `CLAUDE.md` | **Overwrite** — always synced from `AGENTS.md` |
@@ -68,6 +68,27 @@ If the path is invalid, stop and report.
 
 ### Step 2: Inventory Current Install
 
+If `{source}/scripts/gen-skills-lock` exists, use the lockfile diff instead
+of a plain directory listing:
+
+```bash
+{source}/scripts/gen-skills-lock --consumer .
+```
+
+This prints one line per skill:
+- `NEW <name>` — in the framework source, not installed here
+- `MATCH <name>` — installed copy is byte-identical to the framework's canonical copy (nothing to do)
+- `MISMATCH <name>` — installed copy differs from the framework's canonical copy — **locally customized, confirm before overwrite**; never assume this is just an upstream update
+- `REPO-SPECIFIC <name>` — installed here, not shipped by the framework (user-created — leave alone)
+
+Categorize using these four buckets.
+
+**Fallback** — if the command prints an `INFO:` line instead of per-skill
+results (no `skills-lock.json` in the source yet, or nothing installed), or
+if `{source}/scripts/gen-skills-lock` doesn't exist at all (an older
+framework checkout that predates this feature), fall back to the previous
+directory listing:
+
 ```bash
 # Skills currently installed
 ls .agents/skills/
@@ -76,14 +97,14 @@ ls .agents/skills/
 ls {source}/template/.agents/skills/
 ```
 
-Categorize:
-- **New skills** — in source but not in `.agents/skills/`
-- **Updated skills** — in both; compare `SKILL.md` content
-- **Repo-specific skills** — in `.agents/skills/` but not in source (user-created — leave alone)
+and categorize as **New** / **Updated** (compare `SKILL.md` content) /
+**Repo-specific**, same as before. This is an older-install fallback, never
+a hard failure — absence of a lockfile is `INFO`, not `FAIL` (AGENTS.md
+"Things to Avoid" #6: "Breaking existing installs").
 
 ### Step 3: Show Diff and Confirm
 
-Present findings:
+Present findings (lockfile diff path):
 
 ```
 ## Framework Upgrade — Preview
@@ -95,10 +116,12 @@ NEW skills to install (N):
   + execute-task      Runs a specific task from a plan
   ...
 
-UPDATED skills (N):
-  ~ pre-commit-check  Triggers section added
-  ~ log-mistake       Extended correction phrase list
+UP TO DATE (N): installed copy already matches the framework — skipped
+  = pre-commit-check
   ...
+
+LOCALLY CUSTOMIZED (N) — confirm individually before overwrite:
+  ! log-mistake       installed copy differs from the framework's canonical copy
 
 REPO-SPECIFIC skills (kept as-is):
   = my-custom-skill
@@ -107,17 +130,32 @@ AGENTS.md: N new skill rows will be added to the Skills table.
 CLAUDE.md: will be synced from AGENTS.md.
 docs/kb/: not touched.
 
-Proceed? (y/n)
+Proceed with NEW skills? (y/n)
 ```
+
+For each **LOCALLY CUSTOMIZED** skill, ask separately before overwriting it —
+a mismatch must never be silently resolved either way:
+
+```
+log-mistake was locally customized (hash mismatch vs. framework). Overwrite
+with the framework's version anyway? Your changes will be lost. (y/n)
+```
+
+If the fallback directory-listing path was used instead (Step 2), present
+the old New / Updated / Repo-specific breakdown unchanged.
 
 Wait for confirmation before making any changes.
 
 ### Step 4: Copy Skills
 
-For each new and updated skill:
+For each **NEW** skill, and each **LOCALLY CUSTOMIZED** skill the user
+explicitly confirmed overwriting in Step 3:
 ```bash
 cp -r {source}/template/.agents/skills/{skill-name} .agents/skills/
 ```
+
+Skip **UP TO DATE** skills (nothing changed) and any **LOCALLY CUSTOMIZED**
+skill the user declined to overwrite — leave it untouched.
 
 If `.claude/skills/` exists, mirror it:
 ```bash
@@ -172,13 +210,15 @@ Run `pre-commit-check` first.
 ## Framework Upgrade — Complete
 
 New skills installed (N): [list]
-Updated skills (N): [list]
+Locally customized skills overwritten, by confirmation (N): [list, or "none"]
+Locally customized skills left untouched (N): [list, or "none"]
+Up to date, skipped (N): [list]
 AGENTS.md: N rows added to Skills table
 CLAUDE.md: synced
 Validation: PASS / N warnings
 
 Repo-specific skills (untouched): [list if any]
 
-Next: review any updated skill SKILL.md files if you have
-      custom workflows that depend on them.
+Next: review any overwritten skill SKILL.md files if you had
+      custom workflows that depended on them.
 ```

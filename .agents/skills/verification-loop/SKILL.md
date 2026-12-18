@@ -147,6 +147,8 @@ Skipped phases (reason):
 
 ## Snapshot Regression Check
 
+This check needs `scripts/snapshot`, a framework tool that `setup.sh` does not install: copy it from the framework repo's `scripts/` first.
+
 Before starting a major refactor, capture a baseline with:
 
 ```bash
