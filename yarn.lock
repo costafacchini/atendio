@@ -1423,30 +1423,30 @@
   resolved "https://registry.yarnpkg.com/@bcoe/v8-coverage/-/v8-coverage-0.2.3.tgz#75a2e8b51cb758a7553d6804a5932d7aace75c39"
   integrity sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==
 
-"@bull-board/api@9.14.0", "@bull-board/api@^9.0.0":
-  version "9.14.0"
-  resolved "https://registry.yarnpkg.com/@bull-board/api/-/api-9.14.0.tgz#533057f74443a5f64afdea197ee17d295178265d"
-  integrity sha512-4RQgT8Uj8wU1G2vw3qBJq1u0c/GwmGBP5+zZEfk7T1juzjeSal5qQ1U4AV59xftm4TW867IfUIIBqEyY7dhfKQ==
+"@bull-board/api@9.15.0", "@bull-board/api@^9.0.0":
+  version "9.15.0"
+  resolved "https://registry.yarnpkg.com/@bull-board/api/-/api-9.15.0.tgz#7aa3481d52a0d75e2b29dfccd0eda3133b58949e"
+  integrity sha512-5cUhHGik63598HKJS+DKDERY1bcmrrn2nQvOc9ixB70WCU28kkS8likmex9hUrMSOxChsKD4oISDBef542Ts7g==
   dependencies:
     redis-info "^3.1.0"
-    valibot "^1.5.0"
+    valibot "^1.6.0"
 
 "@bull-board/express@^9.0.0":
-  version "9.14.0"
-  resolved "https://registry.yarnpkg.com/@bull-board/express/-/express-9.14.0.tgz#3a39fd916c6d474a2e1701341f53ce52d43a5dc6"
-  integrity sha512-RG5ugsIiuPB0ht53czpLA+lbKMQG3OX1DseL0Kz8CTBt8tgFQFoxjcRcMKSxMSgRu9BisZUsU6yclhMbUX+hBA==
+  version "9.15.0"
+  resolved "https://registry.yarnpkg.com/@bull-board/express/-/express-9.15.0.tgz#2e2079c117a0b2770785c2124d5524cfd1aa1060"
+  integrity sha512-OOhdoChR6xW5Qxb7Esc+5F7Orzg6kyzLorQeZwbmEdPIcxU/DfqQgv4f8iMp0q3QDO+KXAU0qKBQiPJx7063aQ==
   dependencies:
-    "@bull-board/api" "9.14.0"
-    "@bull-board/ui" "9.14.0"
+    "@bull-board/api" "9.15.0"
+    "@bull-board/ui" "9.15.0"
     ejs "^6.0.1"
     express "^5.3.0"
 
-"@bull-board/ui@9.14.0", "@bull-board/ui@^9.0.0":
-  version "9.14.0"
-  resolved "https://registry.yarnpkg.com/@bull-board/ui/-/ui-9.14.0.tgz#9d59b0734bbf9bd2f1ce6eeab86dcc3bc16f2d86"
-  integrity sha512-9ipMKMSeYWlqQBnrrxXGkWjNZk/Rj3ALTrrPuHHOldPw975Br2D8TFCGF/rU0Jgw2qgB+jc1vOkRFjXLhZti1A==
+"@bull-board/ui@9.15.0", "@bull-board/ui@^9.0.0":
+  version "9.15.0"
+  resolved "https://registry.yarnpkg.com/@bull-board/ui/-/ui-9.15.0.tgz#42e8f69ebae50fe20701141a264bb641c1eb3fb3"
+  integrity sha512-IHXlWSzPaNJzUlxCPvdl0id9731c1lejLJ+6kt6yVusuWCafe2NM2Bp+cGIiYx4IuAXT3WvRph/MhCiPhxtxFw==
   dependencies:
-    "@bull-board/api" "9.14.0"
+    "@bull-board/api" "9.15.0"
 
 "@cacheable/memory@^2.2.0":
   version "2.2.0"
@@ -8822,7 +8822,15 @@ qified@^0.10.1:
   dependencies:
     hookified "^2.1.1"
 
-qs@^6.16.0, qs@^6.16.1, qs@^6.17.1:
+qs@^6.16.0, qs@^6.16.1:
+  version "6.17.2"
+  resolved "https://registry.yarnpkg.com/qs/-/qs-6.17.2.tgz#f244a87940535edcae6881abb023aa196d1faa2f"
+  integrity sha512-bvpC1/FAyCs9N4zOou5SfKHfyzEnDadNuspMmBKFU7enxU6Mx2DMtDhXavBs2G3SC1SpyDhJkOk5InIIMMEksw==
+  dependencies:
+    es-define-property "^1.0.1"
+    side-channel "^1.1.1"
+
+qs@^6.17.1:
   version "6.17.1"
   resolved "https://registry.yarnpkg.com/qs/-/qs-6.17.1.tgz#43ac71d29ca0e9d0eed16a218e35b6cde5628e81"
   integrity sha512-jd3COkaKVgGUW+ZHyEHCG9bH7RoaaiWuMgzsIBjUMVjLAaWGWpoUAVwljVvBHxRu/2qEHnadLGZrkutYUBPQJA==
@@ -10107,10 +10115,10 @@ valibot@1.4.2:
   resolved "https://registry.yarnpkg.com/valibot/-/valibot-1.4.2.tgz#da857781187f170aeaf4498d463d25028615b0d6"
   integrity sha512-gjdCvJ6d3RyHAneqxMYMW9QMCwYMb3jpOO0IyHZV1bnRHFBHrX3VkIILt5XYR0WhwHiH7Mty8ovuPZ/O3gamrg==
 
-valibot@^1.5.0:
-  version "1.5.0"
-  resolved "https://registry.yarnpkg.com/valibot/-/valibot-1.5.0.tgz#c05adda6b2823807bb0248e2952c35e1a50046fd"
-  integrity sha512-nil6AkP2TChWL43Z5uJ6GTxX01CUA+g8LWUM+N/rB9NBbkUMaUsi9PUNzlUPgoKASgmx9f7eGOYpJ04/fSa6FQ==
+valibot@^1.6.0:
+  version "1.6.0"
+  resolved "https://registry.yarnpkg.com/valibot/-/valibot-1.6.0.tgz#3164f76c9945c3fea34342de43fc4ac6fb1e019a"
+  integrity sha512-r8Cpu38zehdfONp8KbtWDDAFR3S3sklmSm0hAn61yC5WUKJvMr4LTds+c3kQqkjw4bKliHlo29doqZk0mbiTXQ==
 
 validator@~13.15.23:
   version "13.15.35"
