@@ -7920,10 +7920,10 @@ mongodb-connection-string-url@^7.0.2:
     "@types/whatwg-url" "^13.0.0"
     whatwg-url "^15.0.1"
 
-mongodb-memory-server-core@12.0.0:
-  version "12.0.0"
-  resolved "https://registry.yarnpkg.com/mongodb-memory-server-core/-/mongodb-memory-server-core-12.0.0.tgz#fee3112f96d470aaaaf0cfc09ab8d5f9113203fe"
-  integrity sha512-YnCjNT53z1jI88RVlPb04w6z6DG1A5FnmOJtITISFQiAs0etbnyFPiDM6FycZTMwgsh/paEj6H9x+h4RT4B+0w==
+mongodb-memory-server-core@12.1.0:
+  version "12.1.0"
+  resolved "https://registry.yarnpkg.com/mongodb-memory-server-core/-/mongodb-memory-server-core-12.1.0.tgz#f6c42fff73c7bc05510c58706fb9d30b284554b6"
+  integrity sha512-Y/+rlP/0k2tVG+g6cRp5Xv8Mj/8pwBsgBd8XmSQrSvNITpGdIjFhrgt/0lgPkO8gs/JqErZJCM3Du1D206uL4A==
   dependencies:
     async-mutex "^0.5.0"
     camelcase "^6.3.0"
@@ -7933,17 +7933,17 @@ mongodb-memory-server-core@12.0.0:
     https-proxy-agent "^7.0.6"
     mongodb "^7.9.0"
     new-find-package-json "^2.0.0"
-    semver "^7.8.5"
+    semver "^7.8.6"
     tar-stream "^3.2.1"
     tslib "^2.9.1"
     yauzl "^3.4.0"
 
-mongodb-memory-server@12.0.0:
-  version "12.0.0"
-  resolved "https://registry.yarnpkg.com/mongodb-memory-server/-/mongodb-memory-server-12.0.0.tgz#fe644ac0b0ca877b53d1b18d008d3a9682240801"
-  integrity sha512-UQFK8yQ0CESLLdBn/NLLeyQ0fXRpjTEksKE4zGOdrtIiT+Ktdxsd517ceI/os6kIfbyVNFRD1icoTQSRjPW6xg==
+mongodb-memory-server@12.1.0:
+  version "12.1.0"
+  resolved "https://registry.yarnpkg.com/mongodb-memory-server/-/mongodb-memory-server-12.1.0.tgz#0451239d792b019ca9ef1a34a2977a4684cc1e32"
+  integrity sha512-URd78JJmwM5gzid/cJz/QH6RR53nOYQTygTxVEOGs+FIiiicY37oKwv9ak9xU2LBuNL70SZJobzuaPlxnPBsdg==
   dependencies:
-    mongodb-memory-server-core "12.0.0"
+    mongodb-memory-server-core "12.1.0"
     tslib "^2.9.1"
 
 mongodb@^7.9.0:
@@ -9224,7 +9224,7 @@ semifies@^1.0.0:
   resolved "https://registry.yarnpkg.com/semifies/-/semifies-1.0.0.tgz#b69569f32c2ba2ac04f705ea82831364289b2ae2"
   integrity sha512-xXR3KGeoxTNWPD4aBvL5NUpMTT7WMANr3EWnaS190QVkY52lqqcVRD7Q05UVbBhiWDGWMlJEUam9m7uFFGVScw==
 
-semver@7.8.6, semver@^7.3.5, semver@^7.7.3:
+semver@7.8.6, semver@^7.3.5, semver@^7.7.3, semver@^7.8.6:
   version "7.8.6"
   resolved "https://registry.yarnpkg.com/semver/-/semver-7.8.6.tgz#67c0cda133a3ceb6f70b803e67625bf969000424"
   integrity sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==
@@ -9234,7 +9234,7 @@ semver@^6.0.0, semver@^6.3.1:
   resolved "https://registry.yarnpkg.com/semver/-/semver-6.3.1.tgz#556d2ef8689146e46dcea4bfdd095f3434dffcb4"
   integrity sha512-BR7VvDCVHO+q2xBEWskxS6DJE1qRnb7DxzUrogb71CWoSficBxYsiAGd+Kl0mmq/MprG9yArRkyrQxTO6XjMzA==
 
-semver@^7.5.2, semver@^7.5.3, semver@^7.5.4, semver@^7.6.3, semver@^7.7.2, semver@^7.8.5:
+semver@^7.5.2, semver@^7.5.3, semver@^7.5.4, semver@^7.6.3, semver@^7.7.2:
   version "7.8.5"
   resolved "https://registry.yarnpkg.com/semver/-/semver-7.8.5.tgz#39b646037dd50c14fb451e7e4cac58ed8b863f69"
   integrity sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==
