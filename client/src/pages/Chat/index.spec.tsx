@@ -272,6 +272,8 @@ describe('<ChatPage> — local-chat-files: file send flow', () => {
       data: { url: 'http://localhost:5001/uploads/photo.jpg', fileName: 'photo.jpg' },
     })
     ;(sendRoomFileMessage as ReturnType<typeof vi.fn>).mockResolvedValue({ data: {} })
+    // Vitest's createObjectURL polyfill cannot read jsdom 31 Blobs
+    const createObjectURL = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:mock-photo')
 
     mount()
 
@@ -292,6 +294,8 @@ describe('<ChatPage> — local-chat-files: file send flow', () => {
         fileName: 'photo.jpg',
       })
     })
+    expect(createObjectURL).toHaveBeenCalledWith(file)
+    createObjectURL.mockRestore()
   })
 
   // --- Scenario S4 (socket carries url/fileName) ---
