@@ -88,10 +88,10 @@ jobs:
         run: yarn install --frozen-lockfile
 
       - name: Generate Prisma client
-        run: npx prisma generate
+        run: npx prisma7 generate
 
       - name: Apply Prisma migrations
-        run: npx prisma migrate deploy
+        run: npx prisma7 migrate deploy
 
       - name: Run TypeScript type check
         run: npx tsc --noEmit
