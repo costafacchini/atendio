@@ -70,7 +70,7 @@ heroku config:set WORKER_TYPES=worker,worker2,...,worker15
 git push heroku main
 
 # 5. Run migrations
-heroku run npx prisma migrate deploy
+heroku run npx prisma7 migrate deploy
 
 # 6. Scale initial dynos
 heroku ps:scale web=1 scaler=1 worker=1
@@ -97,4 +97,4 @@ heroku ps:scale web=1 scaler=1 worker=1
 
 - Generate a Heroku token with `heroku authorizations:create -d "scaler" --short`.
 - The scaler process must stay running — do not scale it to 0.
-- The `release` phase in the `Procfile` runs `prisma migrate deploy` automatically on each deploy.
+- The `release` phase in the `Procfile` runs `prisma7 migrate deploy` automatically on each deploy.
