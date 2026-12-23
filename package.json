@@ -104,7 +104,7 @@
     "node-notifier": "12.1.0",
     "nodemon": "3.1.14",
     "pg": "8.23.1",
-    "prisma": "7.10.1",
+    "prisma": "8.0.1",
     "rate-limit-redis": "6.0.2",
     "rollbar": "4.2.1",
     "socket.io": "4.8.4",
