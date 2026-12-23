@@ -2,7 +2,11 @@ import { RepositoryMemory, PrismaRepository } from './repository'
 import { IRoom } from '../../types'
 import { getPrismaClient, getDb } from '../../config/postgres'
 import { tryGetActiveRepositories } from './activeState'
-import { Prisma } from '../../../generated/prisma/client'
+import { sql, emptySql, intList, queryRows, CODEC } from './rawSql'
+
+function toIntId(id: string | number): number {
+  return typeof id === 'string' ? parseInt(id, 10) : id
+}
 
 class RoomRepositoryMemory extends RepositoryMemory<IRoom> {
   async create(fields: any = {}) {
@@ -32,49 +36,39 @@ class PrismaRoomDatabaseRepository extends PrismaRepository<IRoom> {
   }
 
   async findById(id: string | number): Promise<IRoom | null> {
-    const intId = typeof id === 'string' ? parseInt(id, 10) : id
-    const record = await getPrismaClient().room.findUnique({ where: { id: intId } })
+    const record = await this.collection().first({ id: toIntId(id) })
     return this.fromDB(record) as unknown as IRoom | null
   }
 
   async close(id: string | number): Promise<void> {
-    const intId = typeof id === 'string' ? parseInt(id, 10) : id
-    await getPrismaClient().room.update({
-      where: { id: intId },
-      data: { status: 'closed', closed: true, closedAt: new Date() },
-    })
+    await this.collection()
+      .where({ id: toIntId(id) })
+      .updateFirst({ status: 'closed', closed: true, closedAt: new Date() })
   }
 
   async findOpenForContact(contactId: string | number): Promise<IRoom | null> {
-    const intId = typeof contactId === 'string' ? parseInt(contactId, 10) : contactId
-    const record = await getPrismaClient().room.findFirst({
-      where: { contact: intId, closed: false },
-    })
-    return this.fromDB(record) as unknown as IRoom | null
+    return (await this.findFirst({ contact: toIntId(contactId), closed: false })) as IRoom | null
   }
 
   async avgDuration(contactIds: number[] | null, startDate: Date, endDate: Date): Promise<number> {
-    const contactFilter =
-      contactIds && contactIds.length > 0 ? Prisma.sql`AND contact = ANY(${contactIds})` : Prisma.sql``
+    const contactFilter = contactIds && contactIds.length > 0 ? sql`AND contact IN (${intList(contactIds)})` : emptySql
 
-    const rows = await getPrismaClient().$queryRaw<{ avg: number | null }[]>`
+    const rows = await queryRows<{ avg: number | null }>(
+      sql`
       SELECT COALESCE(AVG(EXTRACT(EPOCH FROM ("closedAt" - "createdAt")))::float, 0) AS avg
       FROM rooms
       WHERE "closedAt" >= ${startDate}
         AND "closedAt" < ${endDate}
         ${contactFilter}
-    `
+    `,
+      { avg: { codecId: CODEC.float8, nullable: true } },
+    )
     return parseFloat(((rows[0]?.avg ?? 0) as number).toFixed(2))
   }
 
+  // Newest first; fetches limit + 1 so the caller can detect whether a next page exists.
   async findManyPaged(params: Record<string, unknown>, page: number, limit: number): Promise<IRoom[]> {
-    const records = await getPrismaClient().room.findMany({
-      where: this.toWhere(params) as any,
-      orderBy: { createdAt: 'desc' },
-      skip: (page - 1) * limit,
-      take: limit + 1,
-    })
-    return this.fromDBMany(records) as unknown as IRoom[]
+    return (await this.newestFirstPage(params, page, limit)).map((record: any) => this.fromDB(record)) as IRoom[]
   }
 
   async findForLicensee(
@@ -103,12 +97,15 @@ class PrismaRoomDatabaseRepository extends PrismaRepository<IRoom> {
       where.AND = andConditions
     }
 
-    return await getPrismaClient().room.findMany({
-      where,
-      orderBy: { createdAt: 'desc' },
-      skip: (page - 1) * limit,
-      take: limit + 1,
-    })
+    return await this.newestFirstPage(where, page, limit)
+  }
+
+  private async newestFirstPage(params: Record<string, unknown>, page: number, limit: number): Promise<any[]> {
+    return await this.filtered(params)
+      .orderBy((row: any) => row.createdAt.desc())
+      .offset((page - 1) * limit)
+      .limit(limit + 1)
+      .all()
   }
 }
 

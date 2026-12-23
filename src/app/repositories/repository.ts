@@ -509,13 +509,14 @@ class PrismaRepository<T> implements IRepository<T> {
     return this.fromDB(await this.collection().create(data)) as T
   }
 
-  // Oldest first, optionally paginated; page is 1-based and only applied together with limit.
+  // Ordered (oldest first by default), optionally paginated; page is 1-based and only applied together with limit.
   protected async findPaged(
     params: Record<string, unknown>,
     { page, limit }: { page?: number; limit?: number } = {},
     orderField = 'createdAt',
+    direction: 'asc' | 'desc' = 'asc',
   ): Promise<any[]> {
-    let query = this.filtered(params).orderBy((row: any) => row[orderField].asc())
+    let query = this.filtered(params).orderBy((row: any) => row[orderField][direction]())
     if (page != null && limit != null) query = query.offset((page - 1) * limit).limit(limit)
     return this.fromDBMany(await query.all())
   }

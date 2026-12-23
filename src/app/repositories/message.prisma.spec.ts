@@ -168,4 +168,171 @@ describeIf('PrismaMessageDatabaseRepository', () => {
       })
     })
   })
+
+  describe('with dated fixtures', () => {
+    const ROOM_A = 987001
+    const ROOM_B = 987002
+    const WINDOW_START = new Date('2024-05-01T00:00:00Z')
+    const WINDOW_END = new Date('2024-05-03T00:00:00Z')
+
+    const seed = (number: string, fields: Record<string, unknown> = {}) =>
+      repo.create({
+        ...baseFields,
+        number,
+        licensee: licenseeId,
+        contact: contactId,
+        createdAt: new Date('2024-05-01T10:30:00Z'),
+        // text must be set: the system close filter (NOT (kind = 'text' AND text = ...)) drops NULL text rows, on Prisma 7 too
+        text: 'hello',
+        ...fields,
+      } as any)
+
+    describe('#groupByDay and #groupByHour', () => {
+      it('count per UTC day and hour inside the window and skip the system close message', async () => {
+        await seed('d1', { createdAt: new Date('2024-05-01T10:30:00Z') })
+        await seed('d2', { createdAt: new Date('2024-05-01T10:45:00Z') })
+        await seed('d3', { createdAt: new Date('2024-05-02T23:10:00Z') })
+        await seed('d4', { createdAt: new Date('2024-05-02T11:00:00Z'), text: 'Chat encerrado pelo agente' })
+        await seed('d5', { createdAt: new Date('2024-06-01T00:00:00Z') })
+
+        const byDay = await repo.groupByDay(licenseeId, WINDOW_START, WINDOW_END)
+        expect(byDay).toEqual([
+          { _id: '2024-05-01', count: 2 },
+          { _id: '2024-05-02', count: 1 },
+        ])
+        const byHour = await repo.groupByHour(licenseeId, WINDOW_START, WINDOW_END)
+        expect(byHour).toEqual([
+          { _id: '2024-05-01T10', count: 2 },
+          { _id: '2024-05-02T23', count: 1 },
+        ])
+      })
+
+      it('ignores messages of other licensees when a licensee is given', async () => {
+        await seed('d1')
+        expect(await repo.groupByDay(licenseeId + 1000000, WINDOW_START, WINDOW_END)).toEqual([])
+      })
+    })
+
+    describe('#avgQueueTime', () => {
+      it('averages seconds between createdAt and sendedAt rounded to 2 decimals', async () => {
+        await seed('q1', { sendedAt: new Date('2024-05-01T10:30:10Z') })
+        await seed('q2', { sendedAt: new Date('2024-05-01T10:30:25Z') })
+        await seed('q3')
+        expect(await repo.avgQueueTime(licenseeId, WINDOW_START, WINDOW_END)).toBe(17.5)
+      })
+
+      it('returns 0 when nothing matches', async () => {
+        expect(await repo.avgQueueTime(licenseeId, WINDOW_START, WINDOW_END)).toBe(0)
+      })
+    })
+
+    describe('#avgMessagesPerRoom', () => {
+      it('averages message counts across rooms', async () => {
+        await seed('r1', { room: ROOM_A })
+        await seed('r2', { room: ROOM_A })
+        await seed('r3', { room: ROOM_A })
+        await seed('r4', { room: ROOM_B })
+        expect(await repo.avgMessagesPerRoom(licenseeId, WINDOW_START, WINDOW_END)).toBe(2)
+      })
+    })
+
+    describe('#lastMessagePerRoom', () => {
+      it('returns the newest non-system message of each room', async () => {
+        await seed('l1', { room: ROOM_A, text: 'first', createdAt: new Date('2024-05-01T10:00:00Z') })
+        await seed('l2', { room: ROOM_A, text: 'latest', createdAt: new Date('2024-05-01T11:00:00Z') })
+        await seed('l3', {
+          room: ROOM_A,
+          text: 'Chat encerrado pelo agente',
+          createdAt: new Date('2024-05-01T12:00:00Z'),
+        })
+        await seed('l4', { room: ROOM_B, text: 'only', createdAt: new Date('2024-05-01T09:00:00Z') })
+
+        const rows = await repo.lastMessagePerRoom([ROOM_A, ROOM_B])
+        expect(rows.map((row) => ({ room: row.room, text: row.text }))).toEqual([
+          { room: ROOM_A, text: 'latest' },
+          { room: ROOM_B, text: 'only' },
+        ])
+        expect(rows[0]!.createdAt).toEqual(new Date('2024-05-01T11:00:00Z'))
+      })
+    })
+
+    describe('#groupByLicenseeAndDay', () => {
+      it('groups daily counts per licensee', async () => {
+        await seed('g1', { createdAt: new Date('2024-05-01T10:00:00Z') })
+        await seed('g2', { createdAt: new Date('2024-05-01T11:00:00Z') })
+        await seed('g3', { createdAt: new Date('2024-05-02T11:00:00Z') })
+        const result = await repo.groupByLicenseeAndDay(WINDOW_START, WINDOW_END, String(licenseeId))
+        expect(result).toEqual([
+          {
+            _id: String(licenseeId),
+            days: [
+              { date: '2024-05-01', count: 2 },
+              { date: '2024-05-02', count: 1 },
+            ],
+          },
+        ])
+      })
+    })
+
+    describe('#countForRoom and #findPagedForRoom', () => {
+      it('counts and pages a room oldest first fetching one extra row', async () => {
+        await seed('p1', { room: ROOM_A, createdAt: new Date('2024-05-01T10:00:00Z') })
+        await seed('p2', { room: ROOM_A, createdAt: new Date('2024-05-01T11:00:00Z') })
+        await seed('p3', { room: ROOM_A, createdAt: new Date('2024-05-01T12:00:00Z') })
+        expect(await repo.countForRoom(ROOM_A)).toBe(3)
+        const page = await repo.findPagedForRoom(ROOM_A, 1, 2)
+        expect(page.map((m: any) => m.number)).toEqual(['p1', 'p2', 'p3'])
+        const second = await repo.findPagedForRoom(ROOM_A, 2, 2)
+        expect(second.map((m: any) => m.number)).toEqual(['p3'])
+      })
+    })
+
+    describe('#findFailed and #findSended', () => {
+      it('splits failed and sended messages in the window, excluding the system close message', async () => {
+        await seed('f1', { sended: false })
+        await seed('f2', { sended: false, text: 'Chat encerrado pelo agente' })
+        await seed('s1', { sended: true })
+        const failed = await repo.findFailed(WINDOW_START, WINDOW_END, String(licenseeId))
+        expect(failed.map((m: any) => m.number)).toEqual(['f1'])
+        const sended = await repo.findSended(WINDOW_START, WINDOW_END, String(licenseeId))
+        expect(sended.map((m: any) => m.number)).toEqual(['s1'])
+      })
+    })
+
+    describe('#findManyMessages and #countManyMessages', () => {
+      it('filters, sorts and paginates', async () => {
+        await seed('m1', { createdAt: new Date('2024-05-01T10:00:00Z'), kind: 'text' })
+        await seed('m2', { createdAt: new Date('2024-05-01T11:00:00Z'), kind: 'text' })
+        await seed('m3', { createdAt: new Date('2024-05-01T12:00:00Z'), kind: 'image' })
+        const base = { licensee: String(licenseeId), createdAtStart: WINDOW_START, createdAtEnd: WINDOW_END }
+
+        const newestFirst = await repo.findManyMessages(base)
+        expect(newestFirst.map((m: any) => m.number)).toEqual(['m3', 'm2', 'm1'])
+        const textAsc = await repo.findManyMessages({ ...base, kind: 'text', sortOrder: 'asc' })
+        expect(textAsc.map((m: any) => m.number)).toEqual(['m1', 'm2'])
+        const page = await repo.findManyMessages({ ...base, page: 2, limit: 2 })
+        expect(page.map((m: any) => m.number)).toEqual(['m1'])
+        expect(await repo.countManyMessages({ ...base, kind: 'text' })).toBe(2)
+      })
+
+      it('excludes ignored and system close messages when sended is true', async () => {
+        await seed('n1', { sended: true })
+        await seed('n2', { sended: true, ignored: true })
+        await seed('n3', { sended: true, text: 'Chat encerrado pelo agente' })
+        const found = await repo.findManyMessages({ licensee: String(licenseeId), sended: true })
+        expect(found.map((m: any) => m.number)).toEqual(['n1'])
+      })
+    })
+
+    describe('#findScheduledPending', () => {
+      it('returns unsent, not ignored messages scheduled after now', async () => {
+        const now = new Date('2024-05-01T00:00:00Z')
+        await seed('c1', { scheduledAt: new Date('2024-05-02T00:00:00Z'), sended: false, ignored: false })
+        await seed('c2', { scheduledAt: new Date('2024-04-30T00:00:00Z'), sended: false, ignored: false })
+        await seed('c3', { scheduledAt: new Date('2024-05-02T00:00:00Z'), sended: true, ignored: false })
+        const found = await repo.findScheduledPending(now)
+        expect(found.map((m: any) => m.number)).toEqual(['c1'])
+      })
+    })
+  })
 })
