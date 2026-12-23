@@ -4,7 +4,7 @@ import { IRepository, RepositoryMemory, PrismaRepository, comparableValue, sortR
 import { replace } from '../helpers/Emoji'
 import { requireDependency } from '../helpers/RequireDependency'
 import { IMessage, MessageKind, MessageDestination } from '../../types'
-import { getPrismaClient } from '../../config/postgres'
+import { getPrismaClient, getDb } from '../../config/postgres'
 import { tryGetActiveRepositories } from './activeState'
 
 // Prisma `where` clause that excludes the system "chat closed" message used by the agent UI.
@@ -245,6 +245,9 @@ class MessageRepositoryMemory extends RepositoryMemory<IMessage> {
 class PrismaMessageDatabaseRepository extends PrismaRepository<IMessage> {
   delegate() {
     return getPrismaClient().message
+  }
+  collection() {
+    return getDb().orm.public.Message
   }
   protected fkFields() {
     return ['licensee', 'contact', 'room', 'department', 'inbox', 'trigger']

@@ -5,7 +5,7 @@
 **Task ID (phase-local)**: task-05
 **Task Path**: phase-2/task-05-licensee-user-contact
 **Spec References**: Story 2 (P1), FR-002, FR-005
-**Depends On**: `phase-1/task-03-v8-client-factory`
+**Depends On**: `phase-2/task-10-repository-translator`
 **JIRA**: N/A
 
 ## Objective

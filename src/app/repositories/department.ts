@@ -1,7 +1,7 @@
 import { v4 as uuidv4 } from 'uuid'
 import { RepositoryMemory, PrismaRepository } from './repository'
 import { IDepartment } from '../../types'
-import { getPrismaClient } from '../../config/postgres'
+import { getPrismaClient, getDb } from '../../config/postgres'
 import { tryGetActiveRepositories } from './activeState'
 
 class DepartmentRepositoryMemory extends RepositoryMemory<IDepartment> {}
@@ -9,6 +9,9 @@ class DepartmentRepositoryMemory extends RepositoryMemory<IDepartment> {}
 class PrismaDepartmentDatabaseRepository extends PrismaRepository<IDepartment> {
   delegate() {
     return getPrismaClient().department
+  }
+  collection() {
+    return getDb().orm.public.Department
   }
   protected fkFields() {
     return ['licensee', 'inbox']

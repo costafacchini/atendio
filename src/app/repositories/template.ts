@@ -1,7 +1,7 @@
 import { RepositoryMemory, PrismaRepository, matchesFilter, sortRecords } from './repository'
 import { requireDependency } from '../helpers/RequireDependency'
 import { ITemplate } from '../../types'
-import { getPrismaClient } from '../../config/postgres'
+import { getPrismaClient, getDb } from '../../config/postgres'
 import { tryGetActiveRepositories } from './activeState'
 
 class TemplateRepositoryMemory extends RepositoryMemory<ITemplate> {
@@ -46,6 +46,9 @@ async function createTemplate(fields: any, { templateRepository }: { templateRep
 class PrismaTemplateDatabaseRepository extends PrismaRepository<ITemplate> {
   delegate() {
     return getPrismaClient().template
+  }
+  collection() {
+    return getDb().orm.public.Template
   }
   protected fkFields() {
     return ['licensee']
