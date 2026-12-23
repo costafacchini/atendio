@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node --require source-map-support/register --require './appsignal.cjs' dist/server.js",
-    "build": "npx prisma7 generate && tsc && echo '{\"type\":\"commonjs\"}' > dist/package.json && cp appsignal.cjs dist/appsignal.cjs && cd client && yarn install --production=false && yarn run build && cd ../widget && yarn install --frozen-lockfile --production=false && yarn build",
+    "build": "npx prisma7 generate && npx prisma contract emit && tsc && echo '{\"type\":\"commonjs\"}' > dist/package.json && cp appsignal.cjs dist/appsignal.cjs && cd client && yarn install --production=false && yarn run build && cd ../widget && yarn install --frozen-lockfile --production=false && yarn build",
     "dev": "npm-run-all -p dev:*",
     "dev:server": "nodemon --exec tsx server.ts",
     "dev:worker": "nodemon --exec tsx worker.ts",
@@ -21,11 +21,11 @@
     "test:coverage": "NODE_ENV=test jest --config=jest.config.mjs --maxWorkers=50%",
     "watch": "NODE_ENV=test jest --no-coverage --verbose --watch --runInBand --notify --notifyMode always",
     "linter": "yarn eslint 'src/app/**/*.{js,ts,tsx}' 'src/config/**/*.{js,ts,tsx}'",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "prisma contract emit && tsc --noEmit",
     "prisma:generate": "prisma7 generate",
     "prisma:migrate": "prisma7 migrate deploy",
     "prisma8:emit": "prisma contract emit",
-    "build:fly": "tsc && echo '{\"type\":\"commonjs\"}' > dist/package.json && cp appsignal.cjs dist/appsignal.cjs",
+    "build:fly": "npx prisma contract emit && tsc && echo '{\"type\":\"commonjs\"}' > dist/package.json && cp appsignal.cjs dist/appsignal.cjs",
     "start:fly": "sh start-combined.sh"
   },
   "devDependencies": {

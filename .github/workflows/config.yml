@@ -90,6 +90,9 @@ jobs:
       - name: Generate Prisma client
         run: npx prisma7 generate
 
+      - name: Emit Prisma 8 contract
+        run: npx prisma contract emit
+
       - name: Apply Prisma migrations
         run: npx prisma7 migrate deploy
 
