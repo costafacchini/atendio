@@ -105,7 +105,7 @@ aws ecs create-service \
 aws ecs run-task \
   --cluster atendio-cluster \
   --task-definition atendio-web \
-  --overrides '{"containerOverrides":[{"name":"web","command":["npx","prisma","migrate","deploy"]}]}'
+  --overrides '{"containerOverrides":[{"name":"web","command":["npx","prisma","db","migrate"]}]}'
 ```
 
 ---

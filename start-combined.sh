@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-node_modules/.bin/prisma7 migrate deploy
+node_modules/.bin/prisma db migrate
 
 node --require source-map-support/register dist/worker.js &
 WORKER_PID=$!

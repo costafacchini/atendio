@@ -20,6 +20,7 @@ Load ONLY documents relevant to your current task.
 | [env-vars](architecture/env-vars.md) | Adding or auditing environment variables; setting up a new deployment environment |
 | [express-conventions](architecture/express-conventions.md) | Working with Express routes, middleware, or configuration |
 | [job-queue-system](architecture/job-queue-system.md) | Working on async jobs, message ordering, worker logic, or feature flags |
+| [prisma-8-migrations](architecture/prisma-8-migrations.md) | Changing `prisma/schema.prisma`, running or deploying database migrations, `db sign` / `db verify`, or CI migration steps |
 | [prisma-8-module-system](architecture/prisma-8-module-system.md) | Importing `@prisma/orm-*`, changing `tsconfig.json` module settings, or Jest failing with `Must use import to load ES Module` |
 | [project-context-pre-setup](architecture/project-context-pre-setup.md) | Historical migrated AGENTS/project context captured before framework setup; useful only when reconciling old instructions |
 | [project-overview](architecture/project-overview.md) | Any task — covers project purpose, folder layout, entry points, plugin system, API, deployment |

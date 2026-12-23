@@ -94,7 +94,10 @@ jobs:
         run: npx prisma contract emit
 
       - name: Apply Prisma migrations
-        run: npx prisma7 migrate deploy
+        run: npx prisma db migrate
+
+      - name: Verify database matches the contract
+        run: npx prisma db verify
 
       - name: Run TypeScript type check
         run: npx tsc --noEmit

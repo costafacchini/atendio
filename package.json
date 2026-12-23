@@ -23,7 +23,8 @@
     "linter": "yarn eslint 'src/app/**/*.{js,ts,tsx}' 'src/config/**/*.{js,ts,tsx}'",
     "typecheck": "prisma contract emit && tsc --noEmit",
     "prisma:generate": "prisma7 generate",
-    "prisma:migrate": "prisma7 migrate deploy",
+    "prisma:migrate": "prisma db migrate",
+    "prisma:verify": "prisma db verify",
     "prisma8:emit": "prisma contract emit",
     "build:fly": "npx prisma contract emit && tsc && echo '{\"type\":\"commonjs\"}' > dist/package.json && cp appsignal.cjs dist/appsignal.cjs",
     "start:fly": "sh start-combined.sh"

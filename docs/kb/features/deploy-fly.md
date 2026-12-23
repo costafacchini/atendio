@@ -77,7 +77,7 @@ fly secrets set FLY_API_TOKEN=$(fly tokens create deploy -a your-fly-app)
 fly deploy
 
 # 6. Run migrations
-fly ssh console --command "npx prisma7 migrate deploy"
+fly ssh console --command "npx prisma db migrate"
 
 # 7. Pre-create worker machines (repeat for each worker slot you need)
 for i in $(seq 1 15); do

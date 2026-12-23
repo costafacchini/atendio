@@ -22,7 +22,8 @@ COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/client/dist ./client/dist
 COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/prisma ./prisma
-COPY --from=builder /app/prisma7.config.ts ./prisma7.config.ts
+COPY --from=builder /app/prisma.config.ts ./prisma.config.ts
+COPY --from=builder /app/migrations ./migrations
 COPY --from=builder /app/appsignal.cjs ./appsignal.cjs
 COPY --from=builder /app/start-combined.sh ./start-combined.sh
 RUN chmod +x start-combined.sh
