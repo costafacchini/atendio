@@ -102,4 +102,39 @@ describeIf('PrismaLicenseeDatabaseRepository', () => {
       expect(paid).toBe(0)
     })
   })
+
+  describe('#findManyLicensees', () => {
+    const seed = (suffix: string, fields: Record<string, unknown> = {}) =>
+      repo.create({ ...baseFields, apiToken: `tok2-${suffix}`, name: `Zeta ${suffix}`, ...fields } as any)
+
+    afterEach(async () => {
+      await getPrismaClient().licensee.deleteMany({ where: { apiToken: { startsWith: 'tok2-' } } })
+    })
+
+    it('returns matching licensees oldest first', async () => {
+      await seed('a')
+      await seed('b')
+      const found = await repo.findManyLicensees({ expression: 'zeta' })
+      expect(found.map((l: any) => l.name)).toEqual(['Zeta a', 'Zeta b'])
+    })
+
+    it('matches any word of the expression on name, email or phone', async () => {
+      await seed('a', { email: 'first@test.com' })
+      await seed('b', { email: 'second@test.com' })
+      const found = await repo.findManyLicensees({ expression: 'FIRST nomatchword' })
+      expect(found.map((l: any) => l.name)).toEqual(['Zeta a'])
+    })
+
+    it('excludes ids, filters by active and paginates', async () => {
+      const a = await seed('a')
+      await seed('b')
+      await seed('c', { active: false })
+      const excluded = await repo.findManyLicensees({ expression: 'zeta', excludedIds: [(a as any)._id] })
+      expect(excluded.map((l: any) => l.name)).toEqual(['Zeta b', 'Zeta c'])
+      const activeOnly = await repo.findManyLicensees({ expression: 'zeta', active: true })
+      expect(activeOnly.map((l: any) => l.name)).toEqual(['Zeta a', 'Zeta b'])
+      const page = await repo.findManyLicensees({ expression: 'zeta', page: 2, limit: 1 })
+      expect(page.map((l: any) => l.name)).toEqual(['Zeta b'])
+    })
+  })
 })

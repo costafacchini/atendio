@@ -165,14 +165,7 @@ class PrismaUserDatabaseRepository extends PrismaRepository<IUser> {
       ]
     }
 
-    const query: any = { where, orderBy: { createdAt: 'asc' } }
-    if (page != null && limit != null) {
-      query.skip = (page - 1) * limit
-      query.take = limit
-    }
-
-    const records = await getPrismaClient().user.findMany(query)
-    return this.fromDBMany(records) as unknown as IUser[]
+    return (await this.findPaged(where, { page, limit })) as unknown as IUser[]
   }
 
   private async hashPasswordIfPresent<F extends Partial<IUser>>(fields: F): Promise<F> {

@@ -108,4 +108,27 @@ describeIf('PrismaUserDatabaseRepository', () => {
       expect(found).toBeNull()
     })
   })
+
+  describe('#findManyUsers', () => {
+    const seed = (name: string, email: string) =>
+      repo.create({ ...baseFields, name, email, licensee: licenseeId } as any)
+
+    it('returns the licensee users oldest first and paginates', async () => {
+      await seed('Ana', 'ana@test.com')
+      await seed('Bia', 'bia@test.com')
+      const all = await repo.findManyUsers({ licensee: String(licenseeId) })
+      expect(all.map((u: any) => u.name)).toEqual(['Ana', 'Bia'])
+      const page = await repo.findManyUsers({ licensee: String(licenseeId), page: 2, limit: 1 })
+      expect(page.map((u: any) => u.name)).toEqual(['Bia'])
+    })
+
+    it('filters by name or email ignoring case', async () => {
+      await seed('Ana', 'ana@test.com')
+      await seed('Bia', 'other@mail.com')
+      const byName = await repo.findManyUsers({ licensee: String(licenseeId), expression: 'ANA' })
+      expect(byName.map((u: any) => u.name)).toEqual(['Ana'])
+      const byEmail = await repo.findManyUsers({ licensee: String(licenseeId), expression: 'MAIL.com' })
+      expect(byEmail.map((u: any) => u.name)).toEqual(['Bia'])
+    })
+  })
 })

@@ -89,13 +89,7 @@ class PrismaLicenseeDatabaseRepository extends PrismaRepository<ILicensee> {
       const fields = ['name', 'email', 'phone']
       where.OR = words.flatMap((word) => fields.map((field) => ({ [field]: { contains: word, mode: 'insensitive' } })))
     }
-    const query: any = { where, orderBy: { createdAt: 'asc' } }
-    if (page != null && limit != null) {
-      query.skip = (page - 1) * limit
-      query.take = limit
-    }
-    const records = await getPrismaClient().licensee.findMany(query)
-    return this.fromDBMany(records) as unknown as ILicensee[]
+    return (await this.findPaged(where, { page, limit })) as unknown as ILicensee[]
   }
 }
 
