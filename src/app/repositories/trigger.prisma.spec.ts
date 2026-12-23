@@ -91,4 +91,31 @@ describeIf('PrismaTriggerDatabaseRepository', () => {
       expect(found).toBeNull()
     })
   })
+
+  describe('#findManyTriggers', () => {
+    const seedExpressions = async (expressions: string[]) => {
+      for (const expression of expressions)
+        await repo.create({ ...baseFields, expression, licensee: licenseeId } as any)
+    }
+
+    it('returns the licensee triggers oldest first', async () => {
+      await seedExpressions(['alpha', 'beta', 'gamma'])
+      const found = await repo.findManyTriggers({ licensee: String(licenseeId) })
+      expect(found.map((t: any) => t.expression)).toEqual(['alpha', 'beta', 'gamma'])
+    })
+
+    it('paginates with a 1-based page', async () => {
+      await seedExpressions(['alpha', 'beta', 'gamma'])
+      const found = await repo.findManyTriggers({ licensee: String(licenseeId), page: 2, limit: 1 })
+      expect(found.map((t: any) => t.expression)).toEqual(['beta'])
+    })
+
+    it('filters by expression ignoring case and by kind', async () => {
+      await seedExpressions(['alpha', 'beta'])
+      const byText = await repo.findManyTriggers({ licensee: String(licenseeId), expression: 'ALP' })
+      expect(byText.map((t: any) => t.expression)).toEqual(['alpha'])
+      const byKind = await repo.findManyTriggers({ licensee: String(licenseeId), kind: 'nonexistent' })
+      expect(byKind).toEqual([])
+    })
+  })
 })

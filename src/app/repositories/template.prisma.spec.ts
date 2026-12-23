@@ -90,4 +90,28 @@ describeIf('PrismaTemplateDatabaseRepository', () => {
       expect(found).toBeNull()
     })
   })
+
+  describe('#findManyTemplates', () => {
+    const seedNamed = async (names: string[]) => {
+      for (const name of names) await repo.create({ ...baseFields, name, licensee: licenseeId } as any)
+    }
+
+    it('returns the licensee templates oldest first', async () => {
+      await seedNamed(['Alpha', 'Beta', 'Gamma'])
+      const found = await repo.findManyTemplates({ licensee: String(licenseeId) })
+      expect(found.map((t: any) => t.name)).toEqual(['Alpha', 'Beta', 'Gamma'])
+    })
+
+    it('paginates with a 1-based page', async () => {
+      await seedNamed(['Alpha', 'Beta', 'Gamma'])
+      const found = await repo.findManyTemplates({ licensee: String(licenseeId), page: 2, limit: 1 })
+      expect(found.map((t: any) => t.name)).toEqual(['Beta'])
+    })
+
+    it('filters by expression ignoring case', async () => {
+      await seedNamed(['Alpha', 'Beta'])
+      const found = await repo.findManyTemplates({ licensee: String(licenseeId), expression: 'ALP' })
+      expect(found.map((t: any) => t.name)).toEqual(['Alpha'])
+    })
+  })
 })

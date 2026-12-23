@@ -73,13 +73,7 @@ class PrismaTemplateDatabaseRepository extends PrismaRepository<ITemplate> {
         { namespace: { contains: expression, mode: 'insensitive' } },
       ]
     }
-    const query: any = { where, orderBy: { createdAt: 'asc' } }
-    if (page != null && limit != null) {
-      query.skip = (page - 1) * limit
-      query.take = limit
-    }
-    const records = await getPrismaClient().template.findMany(query)
-    return this.fromDBMany(records) as unknown as ITemplate[]
+    return (await this.findPaged(where, { page, limit })) as unknown as ITemplate[]
   }
 }
 

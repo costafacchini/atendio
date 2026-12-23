@@ -509,6 +509,17 @@ class PrismaRepository<T> implements IRepository<T> {
     return this.fromDB(await this.collection().create(data)) as T
   }
 
+  // Oldest first, optionally paginated; page is 1-based and only applied together with limit.
+  protected async findPaged(
+    params: Record<string, unknown>,
+    { page, limit }: { page?: number; limit?: number } = {},
+    orderField = 'createdAt',
+  ): Promise<any[]> {
+    let query = this.filtered(params).orderBy((row: any) => row[orderField].asc())
+    if (page != null && limit != null) query = query.offset((page - 1) * limit).limit(limit)
+    return this.fromDBMany(await query.all())
+  }
+
   // An empty params object matches every row, as it did on Prisma 7; the explicit all() keeps writes allowed.
   protected filtered(params: Record<string, unknown> = {}): any {
     return this.collection().where(buildPredicate(this.toWhereInput(params), this.fkFields()) ?? all())

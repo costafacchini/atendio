@@ -51,7 +51,7 @@ Move the application from Prisma ORM 7 (`@prisma/client` + `@prisma/adapter-pg`,
 | phase-1/task-02-module-system-spike | Spike: make the contract importable under CJS + Jest | 1 | complete | phase-1/task-01-v8-packages-contract |
 | phase-1/task-03-v8-client-factory | Add the v8 client factory next to the v7 one | 1 | complete | phase-1/task-02-module-system-spike |
 | phase-2/task-10-repository-translator | Translate Prisma 7 where/data in the PrismaRepository base class | 2 | complete | phase-1/task-03-v8-client-factory |
-| phase-2/task-04-simple-repositories | Migrate body, whatsappsession, inbox, department, template, trigger repositories | 2 | not-started | phase-2/task-10-repository-translator |
+| phase-2/task-04-simple-repositories | Migrate body, whatsappsession, inbox, department, template, trigger repositories | 2 | complete | phase-2/task-10-repository-translator |
 | phase-2/task-05-licensee-user-contact | Migrate licensee, user, contact repositories | 2 | not-started | phase-2/task-10-repository-translator |
 | phase-2/task-06-room-message-maintenance | Migrate room, message repositories and schedule-maintence | 2 | not-started | phase-2/task-10-repository-translator |
 | phase-3/task-07-migration-ownership | Hand over migration ownership (db sign) and update deploy flow | 3 | not-started | phase-2/task-04-simple-repositories, phase-2/task-05-licensee-user-contact, phase-2/task-06-room-message-maintenance |

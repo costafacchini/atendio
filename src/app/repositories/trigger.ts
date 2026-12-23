@@ -88,13 +88,7 @@ class PrismaTriggerDatabaseRepository extends PrismaRepository<ITrigger> {
       const fields = ['name', 'expression', 'catalogMulti', 'catalogSingle', 'textReplyButton', 'messagesList', 'text']
       where.OR = fields.map((field) => ({ [field]: { contains: expression, mode: 'insensitive' } }))
     }
-    const query: any = { where, orderBy: { createdAt: 'asc' } }
-    if (page != null && limit != null) {
-      query.skip = (page - 1) * limit
-      query.take = limit
-    }
-    const records = await getPrismaClient().trigger.findMany(query)
-    return this.fromDBMany(records) as unknown as ITrigger[]
+    return (await this.findPaged(where, { page, limit })) as unknown as ITrigger[]
   }
 }
 
