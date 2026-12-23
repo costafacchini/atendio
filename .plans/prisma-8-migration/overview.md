@@ -47,7 +47,7 @@ Move the application from Prisma ORM 7 (`@prisma/client` + `@prisma/adapter-pg`,
 
 | Task Path | Title | Phase | Status | Depends On |
 |-----------|-------|-------|--------|------------|
-| phase-1/task-01-v8-packages-contract | Install Prisma 8 packages and emit the contract | 1 | not-started | — |
+| phase-1/task-01-v8-packages-contract | Install Prisma 8 packages and emit the contract | 1 | complete | — |
 | phase-1/task-02-module-system-spike | Spike: make the contract importable under CJS + Jest | 1 | not-started | phase-1/task-01-v8-packages-contract |
 | phase-1/task-03-v8-client-factory | Add the v8 client factory next to the v7 one | 1 | not-started | phase-1/task-02-module-system-spike |
 | phase-2/task-04-simple-repositories | Migrate body, whatsappsession, inbox, department, template, trigger repositories | 2 | not-started | phase-1/task-03-v8-client-factory |

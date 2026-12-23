@@ -24,6 +24,7 @@
     "typecheck": "tsc --noEmit",
     "prisma:generate": "prisma7 generate",
     "prisma:migrate": "prisma7 migrate deploy",
+    "prisma8:emit": "prisma contract emit",
     "build:fly": "tsc && echo '{\"type\":\"commonjs\"}' > dist/package.json && cp appsignal.cjs dist/appsignal.cjs",
     "start:fly": "sh start-combined.sh"
   },
@@ -61,6 +62,7 @@
     "mongodb-memory-server": "12.1.0",
     "npm-run-all2": "9.1.0",
     "prettier": "3.10.3",
+    "prisma": "8.0.1",
     "supertest": "7.3.2",
     "typescript": "6.0.3"
   },
@@ -74,6 +76,11 @@
     "@bull-board/ui": "^9.0.0",
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
+    "@prisma/orm-family-sql": "8.0.1",
+    "@prisma/orm-framework": "8.0.1",
+    "@prisma/orm-postgres": "8.0.1",
+    "@prisma/orm-target-postgres": "8.0.1",
+    "@prisma/orm-toolchain": "8.0.1",
     "@sentry/node": "^11.0.0",
     "@socket.io/redis-adapter": "8.3.0",
     "@socket.io/redis-emitter": "5.1.0",
@@ -109,6 +116,7 @@
     "rollbar": "4.2.1",
     "socket.io": "4.8.4",
     "source-map-support": "^0.5.21",
+    "temporal-polyfill": "1.0.9",
     "tsx": "4.23.16",
     "uuid": "14.0.3",
     "yarn": "1.22.22"

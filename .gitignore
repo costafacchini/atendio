@@ -18,6 +18,7 @@ docs/kb/sessions/*.md
 .claude/settings.local.json
 
 /generated/prisma
+/generated/prisma8
 /skills-lock.json
 /.windsurf
 /.agents/skills/prisma-*
