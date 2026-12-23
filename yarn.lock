@@ -1423,30 +1423,30 @@
   resolved "https://registry.yarnpkg.com/@bcoe/v8-coverage/-/v8-coverage-0.2.3.tgz#75a2e8b51cb758a7553d6804a5932d7aace75c39"
   integrity sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==
 
-"@bull-board/api@9.15.0", "@bull-board/api@^9.0.0":
-  version "9.15.0"
-  resolved "https://registry.yarnpkg.com/@bull-board/api/-/api-9.15.0.tgz#7aa3481d52a0d75e2b29dfccd0eda3133b58949e"
-  integrity sha512-5cUhHGik63598HKJS+DKDERY1bcmrrn2nQvOc9ixB70WCU28kkS8likmex9hUrMSOxChsKD4oISDBef542Ts7g==
+"@bull-board/api@9.15.1", "@bull-board/api@^9.0.0":
+  version "9.15.1"
+  resolved "https://registry.yarnpkg.com/@bull-board/api/-/api-9.15.1.tgz#abac0a6e5f48f0aaf7fe57037cfbdb1cd0259257"
+  integrity sha512-3mSKs6cI15UhgjmYUINSUe0MC85BQ7B+J9DGX8c5gA8elZ7Do4qMhnM+WCL8ixH6raEhatZnho7gtOwp1bYl+g==
   dependencies:
     redis-info "^3.1.0"
     valibot "^1.6.0"
 
 "@bull-board/express@^9.0.0":
-  version "9.15.0"
-  resolved "https://registry.yarnpkg.com/@bull-board/express/-/express-9.15.0.tgz#2e2079c117a0b2770785c2124d5524cfd1aa1060"
-  integrity sha512-OOhdoChR6xW5Qxb7Esc+5F7Orzg6kyzLorQeZwbmEdPIcxU/DfqQgv4f8iMp0q3QDO+KXAU0qKBQiPJx7063aQ==
+  version "9.15.1"
+  resolved "https://registry.yarnpkg.com/@bull-board/express/-/express-9.15.1.tgz#e2620ae9e50ff06e34930bb1ad9c5490f307c10b"
+  integrity sha512-nPNC2S3X0g76+ZYci+xsP+D0Xdxyh4T98SdlvcD1YtqQTCP5BCRYQW25Xo6j/DPncXLmbl6buXI5km49v9xNTQ==
   dependencies:
-    "@bull-board/api" "9.15.0"
-    "@bull-board/ui" "9.15.0"
-    ejs "^6.0.1"
+    "@bull-board/api" "9.15.1"
+    "@bull-board/ui" "9.15.1"
+    ejs "^7.0.2"
     express "^5.3.0"
 
-"@bull-board/ui@9.15.0", "@bull-board/ui@^9.0.0":
-  version "9.15.0"
-  resolved "https://registry.yarnpkg.com/@bull-board/ui/-/ui-9.15.0.tgz#42e8f69ebae50fe20701141a264bb641c1eb3fb3"
-  integrity sha512-IHXlWSzPaNJzUlxCPvdl0id9731c1lejLJ+6kt6yVusuWCafe2NM2Bp+cGIiYx4IuAXT3WvRph/MhCiPhxtxFw==
+"@bull-board/ui@9.15.1", "@bull-board/ui@^9.0.0":
+  version "9.15.1"
+  resolved "https://registry.yarnpkg.com/@bull-board/ui/-/ui-9.15.1.tgz#6069b4ff8eda0a218ac9a9ca40a0cc38d6c02793"
+  integrity sha512-uplxh5Bdcxxncl9NxaNWAaEMhzUcf+ySmiB2MrESaKJiRgycgHHB7bNptWbbVozipKr1tmzxSa5K7uxhzeXfLg==
   dependencies:
-    "@bull-board/api" "9.15.0"
+    "@bull-board/api" "9.15.1"
 
 "@cacheable/memory@^2.2.0", "@cacheable/memory@^2.2.2":
   version "2.2.2"
@@ -5332,10 +5332,10 @@ effect@3.20.0:
     "@standard-schema/spec" "^1.0.0"
     fast-check "^3.23.1"
 
-ejs@^6.0.1:
-  version "6.0.1"
-  resolved "https://registry.yarnpkg.com/ejs/-/ejs-6.0.1.tgz#88ea8ce00335c3575d7c3602dd76e84b0bd60f43"
-  integrity sha512-UaaM14yby8U3k02ihS1Bmj5Kz2d7CCQM1scxpgs4Mhkq8F1wR2gl3+Ts4h5Ne4Mnt7M9m4Dw7jsuMr3+xO4vZA==
+ejs@^7.0.2:
+  version "7.0.2"
+  resolved "https://registry.yarnpkg.com/ejs/-/ejs-7.0.2.tgz#e2acc73603c917be05b1e033f6b33ccbfa843678"
+  integrity sha512-LcDSEP6Oclb9sTiSyG0MpG0RuKvLDRxCOOt+2sIk+kdk1rMkFU8SRnT0qaNt5zvU0LOV1YXXOvIoZL/sKwabvw==
 
 electron-to-chromium@^1.5.513:
   version "1.5.513"
