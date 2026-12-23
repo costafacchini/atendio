@@ -6,7 +6,7 @@
     "noImplicitAny": true,
     "esModuleInterop": true,
     "module": "CommonJS",
-    "moduleResolution": "node10",
+    "moduleResolution": "bundler",
     "ignoreDeprecations": "6.0",
     "skipLibCheck": true,
     "outDir": "dist",

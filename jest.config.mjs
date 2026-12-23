@@ -10,9 +10,11 @@ const jest = {
   modulePathIgnorePatterns: ['<rootDir>/client/', '<rootDir>/.worktrees/'],
   testPathIgnorePatterns: ['/node_modules/', '<rootDir>/.worktrees/'],
   transform: {
-    '^.+\\.(js|ts)$': 'babel-jest',
+    '^.+\\.(js|ts|mjs)$': 'babel-jest',
   },
-  transformIgnorePatterns: ['node_modules/(?!(module-alias|isomorphic-fetch|uuid|@whiskeysockets/baileys|archiver|archiver-utils|zip-stream|compress-commons|crc32-stream|readdir-glob|is-stream)/)'],
+  transformIgnorePatterns: [
+    'node_modules/(?!(module-alias|isomorphic-fetch|uuid|@whiskeysockets/baileys|archiver|archiver-utils|zip-stream|compress-commons|crc32-stream|readdir-glob|is-stream|@prisma/[a-z-]+|arktype|@ark/[a-z-]+|arkregex|uniku|@noble/hashes)/)',
+  ],
   moduleNameMapper: {
     '^\\.jest(.*)$': '<rootDir>/.jest$1',
     '@models(.*)$': '<rootDir>/src/app/models$1',
