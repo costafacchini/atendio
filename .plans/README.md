@@ -24,6 +24,7 @@ Git-native Markdown plans for multi-step work.
 |---|------|--------|--------|-------------|
 | 5 | [Ecomanda Fly.io Deploy](./ecomanda-flyio/overview.md) | `ecomanda-flyio/` | not-started | Deploy on Fly.io single 1 GB VM (server + worker), replacing Heroku — 3 phases, 4 tasks |
 | 6 | [Wppconnect WhatsApp Plugin](./wppconnect-plugin/overview.md) | `wppconnect-plugin/` | not-started | Puppeteer-based `@wppconnect-team/wppconnect` messenger plugin, alternative to Baileys — 4 phases, 8 tasks |
+| 7 | [Prisma 8 Migration](./prisma-8-migration/overview.md) | `prisma-8-migration/` | not-started | Move from Prisma ORM 7 (behind `@prisma/prisma7`) to Prisma ORM 8 incrementally, then remove v7 — 4 phases, 9 tasks |
 
 ---
 
