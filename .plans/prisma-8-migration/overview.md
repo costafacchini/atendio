@@ -1,8 +1,8 @@
 # Plan: Prisma 8 Migration
 
-**Status**: not-started
+**Status**: complete
 **Created**: 2026-12-23
-**Last Updated**: 2026-12-23
+**Last Updated**: 2026-12-24
 **Assigned Dev**: Alan
 **PR Strategy**: single
 **Spec**: [spec.md](spec.md) — 4 user stories · 8 acceptance scenarios · 4 success criteria
@@ -55,8 +55,8 @@ Move the application from Prisma ORM 7 (`@prisma/client` + `@prisma/adapter-pg`,
 | phase-2/task-05-licensee-user-contact | Migrate licensee, user, contact repositories | 2 | complete | phase-2/task-10-repository-translator |
 | phase-2/task-06-room-message-maintenance | Migrate room, message repositories and schedule-maintence | 2 | complete | phase-2/task-10-repository-translator |
 | phase-3/task-07-migration-ownership | Hand over migration ownership (db sign) and update deploy flow | 3 | complete | phase-2/task-04-simple-repositories, phase-2/task-05-licensee-user-contact, phase-2/task-06-room-message-maintenance |
-| phase-4/task-08-remove-v7 | Remove Prisma 7 packages, config and generated client | 4 | not-started | phase-3/task-07-migration-ownership |
-| phase-4/task-09-final-verification | Final verification, KB and mistake-log review | 4 | not-started | phase-4/task-08-remove-v7 |
+| phase-4/task-08-remove-v7 | Remove Prisma 7 packages, config and generated client | 4 | complete | phase-3/task-07-migration-ownership |
+| phase-4/task-09-final-verification | Final verification, KB and mistake-log review | 4 | complete | phase-4/task-08-remove-v7 |
 
 ## Branch Convention
 
@@ -87,12 +87,12 @@ Base branch: main. PR Strategy is `single`: task branches merge into one integra
 
 ## Success Criteria
 
-- [ ] `yarn run build`, `npx tsc --noEmit` and `npx jest` pass
-- [ ] `npx prisma db verify` clean on dev, staging and production
-- [ ] Zero `@prisma/client`, `@prisma/adapter-pg`, `@prisma/prisma7` references remain
-- [ ] Deploy docs and scripts match the real commands
-- [ ] Required KB / documentation updates are complete
-- [ ] No regressions in existing functionality
+- [x] `yarn run build`, `npx tsc --noEmit` and `npx jest` pass (134 suites / 2850 tests with RUN_POSTGRES_TESTS=1 on the test DB)
+- [~] `npx prisma db verify` clean on the test DB; the user runs `db sign` / `db verify` on `ecomanda_delivery` (not in production anymore)
+- [x] Zero `@prisma/client`, `@prisma/adapter-pg`, `@prisma/prisma7` references remain
+- [x] Deploy docs and scripts match the real commands
+- [x] Required KB / documentation updates are complete
+- [x] No regressions in existing functionality
 
 ## References
 

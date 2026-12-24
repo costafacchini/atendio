@@ -22,6 +22,7 @@ Load ONLY documents relevant to your current task.
 | [job-queue-system](architecture/job-queue-system.md) | Working on async jobs, message ordering, worker logic, or feature flags |
 | [prisma-8-migrations](architecture/prisma-8-migrations.md) | Changing `prisma/schema.prisma`, running or deploying database migrations, `db sign` / `db verify`, or CI migration steps |
 | [prisma-8-module-system](architecture/prisma-8-module-system.md) | Importing `@prisma/orm-*`, changing `tsconfig.json` module settings, or Jest failing with `Must use import to load ES Module` |
+| [prisma-8-repository-layer](architecture/prisma-8-repository-layer.md) | Editing `src/app/repositories/`, the where translator or raw SQL helpers, or writing a `*.prisma.spec.ts` |
 | [project-context-pre-setup](architecture/project-context-pre-setup.md) | Historical migrated AGENTS/project context captured before framework setup; useful only when reconciling old instructions |
 | [project-overview](architecture/project-overview.md) | Any task — covers project purpose, folder layout, entry points, plugin system, API, deployment |
 | [typescript-conventions](architecture/typescript-conventions.md) | Writing TypeScript code |
