@@ -449,11 +449,6 @@ class RepositoryMemory<T> extends Repository<T> implements IRepository<T> {
 }
 
 class PrismaRepository<T> implements IRepository<T> {
-  // Prisma 7 delegate, kept only for repository-specific queries not yet moved to collection().
-  delegate(): any {
-    throw new Error('PrismaRepository.delegate() must be implemented by subclass')
-  }
-
   // Prisma 8 model collection, e.g. getDb().orm.public.Body.
   collection(): any {
     throw new Error('PrismaRepository.collection() must be implemented by subclass')

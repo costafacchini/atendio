@@ -17,7 +17,6 @@ docs/kb/sessions/*.md
 !docs/kb/sessions/.gitkeep
 .claude/settings.local.json
 
-/generated/prisma
 /generated/prisma8
 /skills-lock.json
 /.windsurf

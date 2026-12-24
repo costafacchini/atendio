@@ -3,7 +3,7 @@ import moment from 'moment-timezone'
 import { NormalizePhone } from '../helpers/NormalizePhone'
 import { requireDependency } from '../helpers/RequireDependency'
 import { IContact } from '../../types'
-import { getPrismaClient, getDb } from '../../config/postgres'
+import { getDb } from '../../config/postgres'
 import { tryGetActiveRepositories } from './activeState'
 
 class ContactRepositoryMemory extends RepositoryMemory<IContact> {
@@ -134,9 +134,6 @@ class ContactRepositoryMemory extends RepositoryMemory<IContact> {
 }
 
 class PrismaContactDatabaseRepository extends PrismaRepository<IContact> {
-  delegate() {
-    return getPrismaClient().contact
-  }
   collection() {
     return getDb().orm.public.Contact
   }

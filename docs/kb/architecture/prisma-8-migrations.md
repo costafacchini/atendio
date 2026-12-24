@@ -5,7 +5,7 @@
 
 ## Source of truth
 
-`prisma/schema.prisma` is the contract source (`prisma7Schema(...)` in `prisma.config.ts`). The v8 migrations live in `migrations/` at the repo root (`migrations/app/<timestamp>_<name>`, `refs/db.json`, `snapshots/`); they replace the old `prisma/migrations` history (removed in task-08). `generated/prisma8` is gitignored and rebuilt by `prisma contract emit`.
+`prisma/schema.prisma` is the contract source (`prisma7Schema(...)` in `prisma.config.ts`). The v8 migrations live in `migrations/` at the repo root (`migrations/app/<timestamp>_<name>`, `refs/db.json`, `snapshots/`); they replace the old `prisma/migrations` history. `generated/prisma8` is gitignored and rebuilt by `prisma contract emit`.
 
 ## Changing the schema
 

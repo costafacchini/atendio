@@ -1,6 +1,6 @@
 import { RepositoryMemory, PrismaRepository } from './repository'
 import { IRoom } from '../../types'
-import { getPrismaClient, getDb } from '../../config/postgres'
+import { getDb } from '../../config/postgres'
 import { tryGetActiveRepositories } from './activeState'
 import { sql, emptySql, intList, queryRows, CODEC } from './rawSql'
 
@@ -24,9 +24,6 @@ class RoomRepositoryMemory extends RepositoryMemory<IRoom> {
 }
 
 class PrismaRoomDatabaseRepository extends PrismaRepository<IRoom> {
-  delegate() {
-    return getPrismaClient().room
-  }
   collection() {
     return getDb().orm.public.Room
   }

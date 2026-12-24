@@ -1,7 +1,7 @@
 import { v4 as uuidv4 } from 'uuid'
 import { RepositoryMemory, PrismaRepository } from './repository'
 import { IDepartment } from '../../types'
-import { getPrismaClient, getDb } from '../../config/postgres'
+import { getDb } from '../../config/postgres'
 import { tryGetActiveRepositories } from './activeState'
 
 const BOOLEAN_CODEC = 'pg/bool@1'
@@ -14,9 +14,6 @@ function usersContain(fns: any, usersColumn: unknown, userId: string) {
 class DepartmentRepositoryMemory extends RepositoryMemory<IDepartment> {}
 
 class PrismaDepartmentDatabaseRepository extends PrismaRepository<IDepartment> {
-  delegate() {
-    return getPrismaClient().department
-  }
   collection() {
     return getDb().orm.public.Department
   }

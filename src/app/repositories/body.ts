@@ -1,14 +1,11 @@
 import { RepositoryMemory, PrismaRepository } from './repository'
 import { IBody } from '../../types'
-import { getPrismaClient, getDb } from '../../config/postgres'
+import { getDb } from '../../config/postgres'
 import { tryGetActiveRepositories } from './activeState'
 
 class BodyRepositoryMemory extends RepositoryMemory<IBody> {}
 
 class PrismaBodyDatabaseRepository extends PrismaRepository<IBody> {
-  delegate() {
-    return getPrismaClient().body
-  }
   collection() {
     return getDb().orm.public.Body
   }

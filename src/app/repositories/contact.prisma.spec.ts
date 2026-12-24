@@ -1,7 +1,8 @@
 // Integration tests for PrismaContactDatabaseRepository.
 // Requires RUN_POSTGRES_TESTS=1 and a reachable DATABASE_URL.
 import { PrismaContactDatabaseRepository } from './contact'
-import { connectPostgres, disconnectPostgres, getPrismaClient } from '../../config/postgres'
+import { connectPostgres, disconnectPostgres } from '../../config/postgres'
+import { specDb } from './specDb'
 
 const describeIf = process.env['RUN_POSTGRES_TESTS'] === '1' ? describe : describe.skip
 
@@ -10,19 +11,19 @@ describeIf('PrismaContactDatabaseRepository', () => {
 
   beforeAll(async () => {
     await connectPostgres()
-    const licensee = await getPrismaClient().licensee.create({
+    const licensee = await specDb.licensee.create({
       data: { name: 'Test Licensee', apiToken: 'tok-contact', licenseKind: 'demo', active: true },
     })
     licenseeId = licensee.id
   })
 
   afterAll(async () => {
-    await getPrismaClient().licensee.deleteMany({ where: { apiToken: 'tok-contact' } })
+    await specDb.licensee.deleteMany({ where: { apiToken: 'tok-contact' } })
     await disconnectPostgres()
   })
 
   afterEach(async () => {
-    await getPrismaClient().contact.deleteMany({ where: { licensee: licenseeId } })
+    await specDb.contact.deleteMany({ where: { licensee: licenseeId } })
   })
 
   const repo = new PrismaContactDatabaseRepository()
@@ -96,7 +97,7 @@ describeIf('PrismaContactDatabaseRepository', () => {
 
   describe('#findIds', () => {
     it('returns integer IDs for matching contacts', async () => {
-      await getPrismaClient().contact.create({
+      await specDb.contact.create({
         data: { number: '11999990001', talkingWithChatBot: false, licensee: licenseeId },
       })
       const ids = await repo.findIds({ licensee: licenseeId })

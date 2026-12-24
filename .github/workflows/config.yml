@@ -87,9 +87,6 @@ jobs:
       - name: Install dependencies
         run: yarn install --frozen-lockfile
 
-      - name: Generate Prisma client
-        run: npx prisma7 generate
-
       - name: Emit Prisma 8 contract
         run: npx prisma contract emit
 

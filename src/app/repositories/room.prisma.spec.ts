@@ -1,7 +1,8 @@
 // Integration tests for PrismaRoomDatabaseRepository.
 // Requires RUN_POSTGRES_TESTS=1 and a reachable DATABASE_URL.
 import { PrismaRoomDatabaseRepository } from './room'
-import { connectPostgres, disconnectPostgres, getPrismaClient } from '../../config/postgres'
+import { connectPostgres, disconnectPostgres } from '../../config/postgres'
+import { specDb } from './specDb'
 
 const describeIf = process.env['RUN_POSTGRES_TESTS'] === '1' ? describe : describe.skip
 
@@ -11,24 +12,24 @@ describeIf('PrismaRoomDatabaseRepository', () => {
 
   beforeAll(async () => {
     await connectPostgres()
-    const licensee = await getPrismaClient().licensee.create({
+    const licensee = await specDb.licensee.create({
       data: { name: 'Test Licensee', apiToken: 'tok-room', licenseKind: 'demo', active: true },
     })
     licenseeId = licensee.id
-    const contact = await getPrismaClient().contact.create({
+    const contact = await specDb.contact.create({
       data: { number: '5511999990099', talkingWithChatBot: false, licensee: licenseeId, active: true, isGroup: false },
     })
     contactId = contact.id
   })
 
   afterAll(async () => {
-    await getPrismaClient().contact.deleteMany({ where: { licensee: licenseeId } })
-    await getPrismaClient().licensee.deleteMany({ where: { apiToken: 'tok-room' } })
+    await specDb.contact.deleteMany({ where: { licensee: licenseeId } })
+    await specDb.licensee.deleteMany({ where: { apiToken: 'tok-room' } })
     await disconnectPostgres()
   })
 
   afterEach(async () => {
-    await getPrismaClient().room.deleteMany({ where: { contact: contactId } })
+    await specDb.room.deleteMany({ where: { contact: contactId } })
   })
 
   const repo = new PrismaRoomDatabaseRepository()
@@ -94,7 +95,7 @@ describeIf('PrismaRoomDatabaseRepository', () => {
 
   describe('#findById', () => {
     it('returns a room by integer id', async () => {
-      const created = await getPrismaClient().room.create({
+      const created = await specDb.room.create({
         data: { contact: contactId, status: 'pending' },
       })
       const found = await repo.findById(created.id)
@@ -110,11 +111,11 @@ describeIf('PrismaRoomDatabaseRepository', () => {
 
   describe('#close', () => {
     it('sets closed, status, and closedAt', async () => {
-      const created = await getPrismaClient().room.create({
+      const created = await specDb.room.create({
         data: { contact: contactId, status: 'pending' },
       })
       await repo.close(created.id)
-      const updated = await getPrismaClient().room.findUnique({ where: { id: created.id } })
+      const updated = await specDb.room.findUnique({ where: { id: created.id } })
       expect(updated?.closed).toBe(true)
       expect(updated?.status).toBe('closed')
       expect(updated?.closedAt).not.toBeNull()
@@ -123,7 +124,7 @@ describeIf('PrismaRoomDatabaseRepository', () => {
 
   describe('#findOpenForContact', () => {
     it('returns open room for contact', async () => {
-      await getPrismaClient().room.create({ data: { contact: contactId, closed: false } })
+      await specDb.room.create({ data: { contact: contactId, closed: false } })
       const found = await repo.findOpenForContact(contactId)
       expect(found).not.toBeNull()
     })
@@ -143,7 +144,7 @@ describeIf('PrismaRoomDatabaseRepository', () => {
 
   describe('#findManyPaged', () => {
     it('returns rooms matching filter', async () => {
-      await getPrismaClient().room.create({ data: { contact: contactId, closed: false } })
+      await specDb.room.create({ data: { contact: contactId, closed: false } })
       const rooms = await repo.findManyPaged({ closed: false }, 1, 10)
       expect(Array.isArray(rooms)).toBe(true)
       expect(rooms.length).toBeGreaterThanOrEqual(1)
@@ -152,7 +153,7 @@ describeIf('PrismaRoomDatabaseRepository', () => {
 
   describe('#findForLicensee', () => {
     it('returns open rooms for the given contactIds', async () => {
-      await getPrismaClient().room.create({ data: { contact: contactId, closed: false } })
+      await specDb.room.create({ data: { contact: contactId, closed: false } })
       const rooms = await repo.findForLicensee(licenseeId, { contactIds: [contactId] })
       expect(Array.isArray(rooms)).toBe(true)
       expect(rooms.length).toBeGreaterThanOrEqual(1)
@@ -160,7 +161,7 @@ describeIf('PrismaRoomDatabaseRepository', () => {
     })
 
     it('returns empty array when contactIds list is empty', async () => {
-      await getPrismaClient().room.create({ data: { contact: contactId, closed: false } })
+      await specDb.room.create({ data: { contact: contactId, closed: false } })
       const rooms = await repo.findForLicensee(licenseeId, { contactIds: [999999] })
       expect(rooms.length).toBe(0)
     })

@@ -3,7 +3,7 @@ import { IRepository, RepositoryMemory, PrismaRepository, comparableValue, sortR
 import { replace } from '../helpers/Emoji'
 import { requireDependency } from '../helpers/RequireDependency'
 import { IMessage, MessageKind, MessageDestination } from '../../types'
-import { getPrismaClient, getDb } from '../../config/postgres'
+import { getDb } from '../../config/postgres'
 import { sql, trustedSql, emptySql, intList, queryRows, CODEC } from './rawSql'
 import { tryGetActiveRepositories } from './activeState'
 
@@ -243,9 +243,6 @@ class MessageRepositoryMemory extends RepositoryMemory<IMessage> {
 }
 
 class PrismaMessageDatabaseRepository extends PrismaRepository<IMessage> {
-  delegate() {
-    return getPrismaClient().message
-  }
   collection() {
     return getDb().orm.public.Message
   }

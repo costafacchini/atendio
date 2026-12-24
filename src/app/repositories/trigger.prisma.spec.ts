@@ -1,7 +1,8 @@
 // Integration tests for PrismaTriggerDatabaseRepository.
 // Requires RUN_POSTGRES_TESTS=1 and a reachable DATABASE_URL.
 import { PrismaTriggerDatabaseRepository } from './trigger'
-import { connectPostgres, disconnectPostgres, getPrismaClient } from '../../config/postgres'
+import { connectPostgres, disconnectPostgres } from '../../config/postgres'
+import { specDb } from './specDb'
 
 const describeIf = process.env['RUN_POSTGRES_TESTS'] === '1' ? describe : describe.skip
 
@@ -10,19 +11,19 @@ describeIf('PrismaTriggerDatabaseRepository', () => {
 
   beforeAll(async () => {
     await connectPostgres()
-    const licensee = await getPrismaClient().licensee.create({
+    const licensee = await specDb.licensee.create({
       data: { name: 'Test Licensee', apiToken: 'tok-trigger', licenseKind: 'demo', active: true },
     })
     licenseeId = licensee.id
   })
 
   afterAll(async () => {
-    await getPrismaClient().licensee.deleteMany({ where: { apiToken: 'tok-trigger' } })
+    await specDb.licensee.deleteMany({ where: { apiToken: 'tok-trigger' } })
     await disconnectPostgres()
   })
 
   afterEach(async () => {
-    await getPrismaClient().trigger.deleteMany({ where: { licensee: licenseeId } })
+    await specDb.trigger.deleteMany({ where: { licensee: licenseeId } })
   })
 
   const repo = new PrismaTriggerDatabaseRepository()

@@ -1,7 +1,8 @@
 // Integration tests for PrismaLicenseeDatabaseRepository.
 // Requires RUN_POSTGRES_TESTS=1 and a reachable DATABASE_URL.
 import { PrismaLicenseeDatabaseRepository } from './licensee'
-import { connectPostgres, disconnectPostgres, getPrismaClient } from '../../config/postgres'
+import { connectPostgres, disconnectPostgres } from '../../config/postgres'
+import { specDb } from './specDb'
 
 const describeIf = process.env['RUN_POSTGRES_TESTS'] === '1' ? describe : describe.skip
 
@@ -15,7 +16,7 @@ describeIf('PrismaLicenseeDatabaseRepository', () => {
   })
 
   afterEach(async () => {
-    await getPrismaClient().licensee.deleteMany({
+    await specDb.licensee.deleteMany({
       where: { apiToken: { in: ['test-token-prisma', 'test-token-prisma-2', 'test-token-prisma-3', 'tok2'] } },
     })
   })
@@ -108,7 +109,7 @@ describeIf('PrismaLicenseeDatabaseRepository', () => {
       repo.create({ ...baseFields, apiToken: `tok2-${suffix}`, name: `Zeta ${suffix}`, ...fields } as any)
 
     afterEach(async () => {
-      await getPrismaClient().licensee.deleteMany({ where: { apiToken: { startsWith: 'tok2-' } } })
+      await specDb.licensee.deleteMany({ where: { apiToken: { startsWith: 'tok2-' } } })
     })
 
     it('returns matching licensees oldest first', async () => {

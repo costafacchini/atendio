@@ -1,7 +1,8 @@
 // Integration tests for PrismaBodyDatabaseRepository.
 // Requires RUN_POSTGRES_TESTS=1 and a reachable DATABASE_URL.
 import { PrismaBodyDatabaseRepository } from './body'
-import { connectPostgres, disconnectPostgres, getPrismaClient } from '../../config/postgres'
+import { connectPostgres, disconnectPostgres } from '../../config/postgres'
+import { specDb } from './specDb'
 
 const describeIf = process.env['RUN_POSTGRES_TESTS'] === '1' ? describe : describe.skip
 
@@ -10,19 +11,19 @@ describeIf('PrismaBodyDatabaseRepository', () => {
 
   beforeAll(async () => {
     await connectPostgres()
-    const licensee = await getPrismaClient().licensee.create({
+    const licensee = await specDb.licensee.create({
       data: { name: 'Test Licensee', apiToken: 'tok-body', licenseKind: 'demo', active: true },
     })
     licenseeId = licensee.id
   })
 
   afterAll(async () => {
-    await getPrismaClient().licensee.deleteMany({ where: { apiToken: 'tok-body' } })
+    await specDb.licensee.deleteMany({ where: { apiToken: 'tok-body' } })
     await disconnectPostgres()
   })
 
   afterEach(async () => {
-    await getPrismaClient().body.deleteMany({ where: { licensee: licenseeId } })
+    await specDb.body.deleteMany({ where: { licensee: licenseeId } })
   })
 
   const repo = new PrismaBodyDatabaseRepository()

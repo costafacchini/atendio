@@ -1,7 +1,7 @@
 import bcrypt from 'bcrypt'
 import { RepositoryMemory, PrismaRepository, sortRecords } from './repository'
 import { IUser } from '../../types'
-import { getPrismaClient, getDb } from '../../config/postgres'
+import { getDb } from '../../config/postgres'
 import { tryGetActiveRepositories } from './activeState'
 
 const saltRounds = 14
@@ -112,9 +112,6 @@ class UserRepositoryMemory extends RepositoryMemory<IUser> {
 }
 
 class PrismaUserDatabaseRepository extends PrismaRepository<IUser> {
-  delegate() {
-    return getPrismaClient().user
-  }
   collection() {
     return getDb().orm.public.User
   }

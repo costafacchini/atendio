@@ -2,7 +2,7 @@ import { RepositoryMemory, PrismaRepository, sortRecords } from './repository'
 import _ from 'lodash'
 import { requireDependency } from '../helpers/RequireDependency'
 import { ITrigger } from '../../types'
-import { getPrismaClient, getDb } from '../../config/postgres'
+import { getDb } from '../../config/postgres'
 import { tryGetActiveRepositories } from './activeState'
 
 class TriggerRepositoryMemory extends RepositoryMemory<ITrigger> {
@@ -57,9 +57,6 @@ async function getAllTriggerBy(filters: any, order: any = {}, { triggerRepositor
 }
 
 class PrismaTriggerDatabaseRepository extends PrismaRepository<ITrigger> {
-  delegate() {
-    return getPrismaClient().trigger
-  }
   collection() {
     return getDb().orm.public.Trigger
   }

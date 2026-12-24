@@ -1,7 +1,8 @@
 // Integration tests for PrismaMessageDatabaseRepository.
 // Requires RUN_POSTGRES_TESTS=1 and a reachable DATABASE_URL.
 import { PrismaMessageDatabaseRepository } from './message'
-import { connectPostgres, disconnectPostgres, getPrismaClient } from '../../config/postgres'
+import { connectPostgres, disconnectPostgres } from '../../config/postgres'
+import { specDb } from './specDb'
 
 const describeIf = process.env['RUN_POSTGRES_TESTS'] === '1' ? describe : describe.skip
 
@@ -11,24 +12,24 @@ describeIf('PrismaMessageDatabaseRepository', () => {
 
   beforeAll(async () => {
     await connectPostgres()
-    const licensee = await getPrismaClient().licensee.create({
+    const licensee = await specDb.licensee.create({
       data: { name: 'Test Licensee', apiToken: 'tok-message', licenseKind: 'demo', active: true },
     })
     licenseeId = licensee.id
-    const contact = await getPrismaClient().contact.create({
+    const contact = await specDb.contact.create({
       data: { number: '5511999990088', talkingWithChatBot: false, licensee: licenseeId, active: true, isGroup: false },
     })
     contactId = contact.id
   })
 
   afterAll(async () => {
-    await getPrismaClient().contact.deleteMany({ where: { licensee: licenseeId } })
-    await getPrismaClient().licensee.deleteMany({ where: { apiToken: 'tok-message' } })
+    await specDb.contact.deleteMany({ where: { licensee: licenseeId } })
+    await specDb.licensee.deleteMany({ where: { apiToken: 'tok-message' } })
     await disconnectPostgres()
   })
 
   afterEach(async () => {
-    await getPrismaClient().message.deleteMany({ where: { contact: contactId } })
+    await specDb.message.deleteMany({ where: { contact: contactId } })
   })
 
   const repo = new PrismaMessageDatabaseRepository()

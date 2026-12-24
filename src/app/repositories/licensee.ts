@@ -1,6 +1,6 @@
 import { RepositoryMemory, PrismaRepository, sortRecords } from './repository'
 import { ILicensee } from '../../types'
-import { getPrismaClient, getDb } from '../../config/postgres'
+import { getDb } from '../../config/postgres'
 import { tryGetActiveRepositories } from './activeState'
 
 class LicenseeRepositoryMemory extends RepositoryMemory<ILicensee> {
@@ -58,9 +58,6 @@ class LicenseeRepositoryMemory extends RepositoryMemory<ILicensee> {
 }
 
 class PrismaLicenseeDatabaseRepository extends PrismaRepository<ILicensee> {
-  delegate() {
-    return getPrismaClient().licensee
-  }
   collection() {
     return getDb().orm.public.Licensee
   }
