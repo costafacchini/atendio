@@ -1,14 +1,14 @@
 import { v4 as uuidv4 } from 'uuid'
 import { RepositoryMemory, PrismaRepository } from './repository'
 import { IInbox } from '../../types'
-import { getPrismaClient } from '../../config/postgres'
+import { getDb } from '../../config/postgres'
 import { tryGetActiveRepositories } from './activeState'
 
 class InboxRepositoryMemory extends RepositoryMemory<IInbox> {}
 
 class PrismaInboxDatabaseRepository extends PrismaRepository<IInbox> {
-  delegate() {
-    return getPrismaClient().inbox
+  collection() {
+    return getDb().orm.public.Inbox
   }
   protected fkFields() {
     return ['licensee']

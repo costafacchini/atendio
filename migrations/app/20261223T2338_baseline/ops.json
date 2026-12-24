@@ -1,0 +1,754 @@
+[
+  {
+    "id": "schema.public",
+    "label": "Create schema \"public\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres"
+    },
+    "precheck": [],
+    "execute": [
+      {
+        "description": "Create schema \"public\"",
+        "sql": "CREATE SCHEMA IF NOT EXISTS \"public\"",
+        "params": []
+      }
+    ],
+    "postcheck": []
+  },
+  {
+    "id": "table.bodies",
+    "label": "Create table \"bodies\"",
+    "summary": "Creates table \"bodies\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "bodies"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"bodies\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"bodies\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"bodies\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"bodies\"",
+        "sql": "CREATE TABLE \"public\".\"bodies\" (\n  \"concluded\" bool DEFAULT false NOT NULL,\n  \"content\" jsonb NOT NULL,\n  \"createdAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"department\" int4,\n  \"id\" SERIAL NOT NULL,\n  \"inbox\" int4,\n  \"kind\" text NOT NULL,\n  \"licensee\" int4 NOT NULL,\n  \"updatedAt\" timestamp(3) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"bodies\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"bodies\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"bodies\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.contacts",
+    "label": "Create table \"contacts\"",
+    "summary": "Creates table \"contacts\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "contacts"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"contacts\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"contacts\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"contacts\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"contacts\"",
+        "sql": "CREATE TABLE \"public\".\"contacts\" (\n  \"active\" bool DEFAULT true NOT NULL,\n  \"chatwootId\" text,\n  \"chatwootSourceId\" text,\n  \"city\" text,\n  \"createdAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"credit_card_id\" text,\n  \"credit_cards\" jsonb,\n  \"customer_id\" text,\n  \"document\" text,\n  \"email\" text,\n  \"id\" SERIAL NOT NULL,\n  \"isGroup\" bool DEFAULT false NOT NULL,\n  \"landbotId\" text,\n  \"licensee\" int4 NOT NULL,\n  \"name\" text,\n  \"number\" text NOT NULL,\n  \"talkingWithChatBot\" bool NOT NULL,\n  \"type\" text,\n  \"uf\" text,\n  \"updatedAt\" timestamp(3) NOT NULL,\n  \"waId\" text,\n  \"wa_start_chat\" timestamp(3),\n  \"widgetSessionToken\" text,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"contacts\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"contacts\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"contacts\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.departments",
+    "label": "Create table \"departments\"",
+    "summary": "Creates table \"departments\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "departments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"departments\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"departments\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"departments\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"departments\"",
+        "sql": "CREATE TABLE \"public\".\"departments\" (\n  \"active\" bool DEFAULT true NOT NULL,\n  \"createdAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"departmentToken\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"inbox\" int4,\n  \"licensee\" int4 NOT NULL,\n  \"name\" text NOT NULL,\n  \"updatedAt\" timestamp(3) NOT NULL,\n  \"users\" jsonb NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"departments\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"departments\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"departments\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.inboxes",
+    "label": "Create table \"inboxes\"",
+    "summary": "Creates table \"inboxes\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "inboxes"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"inboxes\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"inboxes\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"inboxes\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"inboxes\"",
+        "sql": "CREATE TABLE \"public\".\"inboxes\" (\n  \"active\" bool DEFAULT true NOT NULL,\n  \"chatDefault\" text DEFAULT '' NOT NULL,\n  \"chatIdentifier\" text,\n  \"chatKey\" text,\n  \"chatUrl\" text,\n  \"createdAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"inboxToken\" text NOT NULL,\n  \"kind\" text NOT NULL,\n  \"licensee\" int4 NOT NULL,\n  \"name\" text NOT NULL,\n  \"updatedAt\" timestamp(3) NOT NULL,\n  \"whatsappDefault\" text DEFAULT '' NOT NULL,\n  \"whatsappToken\" text,\n  \"whatsappUrl\" text,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"inboxes\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"inboxes\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"inboxes\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.licensees",
+    "label": "Create table \"licensees\"",
+    "summary": "Creates table \"licensees\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "licensees"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"licensees\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"licensees\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"licensees\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"licensees\"",
+        "sql": "CREATE TABLE \"public\".\"licensees\" (\n  \"account_check_digit\" text,\n  \"account_number\" text,\n  \"account_type\" text,\n  \"active\" bool DEFAULT true NOT NULL,\n  \"apiToken\" text NOT NULL,\n  \"bank\" text,\n  \"branch_check_digit\" text,\n  \"branch_number\" text,\n  \"card_information_url\" text,\n  \"chatbotApiToken\" text,\n  \"chatbotAuthorizationToken\" text,\n  \"chatbotDefault\" text,\n  \"chatbotUrl\" text,\n  \"createdAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"document\" text,\n  \"email\" text,\n  \"financial_player_fee\" float8,\n  \"holder_document\" text,\n  \"holder_kind\" text,\n  \"holder_name\" text,\n  \"id\" SERIAL NOT NULL,\n  \"kind\" text,\n  \"licenseKind\" text NOT NULL,\n  \"messageOnCloseChat\" text,\n  \"messageOnResetChatbot\" text,\n  \"name\" text NOT NULL,\n  \"phone\" text,\n  \"statusId\" text,\n  \"unidadeId\" text,\n  \"updatedAt\" timestamp(3) NOT NULL,\n  \"useChatbot\" bool DEFAULT false NOT NULL,\n  \"useDepartments\" bool DEFAULT false NOT NULL,\n  \"useFileIDYcloud\" bool DEFAULT false NOT NULL,\n  \"useSenderName\" bool DEFAULT false NOT NULL,\n  \"useWhatsappWindow\" bool DEFAULT false NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"licensees\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"licensees\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"licensees\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.messages",
+    "label": "Create table \"messages\"",
+    "summary": "Creates table \"messages\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "messages"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"messages\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"messages\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"messages\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"messages\"",
+        "sql": "CREATE TABLE \"public\".\"messages\" (\n  \"attachmentWaId\" text,\n  \"contact\" int4 NOT NULL,\n  \"createdAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"deliveredAt\" timestamp(3),\n  \"departament\" text,\n  \"department\" int4,\n  \"destination\" text NOT NULL,\n  \"error\" text,\n  \"fileName\" text,\n  \"fromMe\" bool DEFAULT false NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"ignored\" bool DEFAULT false NOT NULL,\n  \"inbox\" int4,\n  \"kind\" text DEFAULT 'text' NOT NULL,\n  \"latitude\" float8,\n  \"licensee\" int4 NOT NULL,\n  \"longitude\" float8,\n  \"messageChatId\" text,\n  \"messageWaId\" text,\n  \"number\" text NOT NULL,\n  \"payload\" text,\n  \"readAt\" timestamp(3),\n  \"replyMessageId\" text,\n  \"room\" int4,\n  \"scheduledAt\" timestamp(3),\n  \"sended\" bool DEFAULT false NOT NULL,\n  \"sendedAt\" timestamp(3),\n  \"senderName\" text,\n  \"text\" text,\n  \"trigger\" int4,\n  \"updatedAt\" timestamp(3) NOT NULL,\n  \"url\" text,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"messages\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"messages\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"messages\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.rooms",
+    "label": "Create table \"rooms\"",
+    "summary": "Creates table \"rooms\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "rooms"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"rooms\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"rooms\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"rooms\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"rooms\"",
+        "sql": "CREATE TABLE \"public\".\"rooms\" (\n  \"agent\" int4,\n  \"closed\" bool DEFAULT false NOT NULL,\n  \"closedAt\" timestamp(3),\n  \"contact\" int4 NOT NULL,\n  \"createdAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"department\" int4,\n  \"id\" SERIAL NOT NULL,\n  \"inbox\" int4,\n  \"roomId\" text,\n  \"status\" text DEFAULT 'pending' NOT NULL,\n  \"token\" text,\n  \"updatedAt\" timestamp(3) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"rooms\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"rooms\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"rooms\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.templates",
+    "label": "Create table \"templates\"",
+    "summary": "Creates table \"templates\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "templates"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"templates\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"templates\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"templates\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"templates\"",
+        "sql": "CREATE TABLE \"public\".\"templates\" (\n  \"active\" bool DEFAULT false NOT NULL,\n  \"bodyParams\" jsonb,\n  \"category\" text,\n  \"createdAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"footerParams\" jsonb,\n  \"headerParams\" jsonb,\n  \"id\" SERIAL NOT NULL,\n  \"language\" text,\n  \"licensee\" int4 NOT NULL,\n  \"name\" text NOT NULL,\n  \"namespace\" text,\n  \"updatedAt\" timestamp(3) NOT NULL,\n  \"waId\" text,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"templates\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"templates\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"templates\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.triggers",
+    "label": "Create table \"triggers\"",
+    "summary": "Creates table \"triggers\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "triggers"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"triggers\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"triggers\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"triggers\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"triggers\"",
+        "sql": "CREATE TABLE \"public\".\"triggers\" (\n  \"catalogId\" text,\n  \"catalogMulti\" text,\n  \"catalogSingle\" text,\n  \"createdAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"expression\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"licensee\" int4 NOT NULL,\n  \"messagesList\" text,\n  \"name\" text,\n  \"order\" int4 DEFAULT 1 NOT NULL,\n  \"text\" text,\n  \"textReplyButton\" text,\n  \"triggerKind\" text NOT NULL,\n  \"updatedAt\" timestamp(3) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"triggers\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"triggers\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"triggers\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.users",
+    "label": "Create table \"users\"",
+    "summary": "Creates table \"users\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "users"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"users\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"users\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"users\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"users\"",
+        "sql": "CREATE TABLE \"public\".\"users\" (\n  \"active\" bool DEFAULT true NOT NULL,\n  \"blockedLicensees\" jsonb,\n  \"createdAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"email\" text NOT NULL,\n  \"id\" SERIAL NOT NULL,\n  \"language\" text DEFAULT 'pt' NOT NULL,\n  \"licensee\" int4,\n  \"name\" text NOT NULL,\n  \"password\" text,\n  \"role\" text DEFAULT 'agent' NOT NULL,\n  \"updatedAt\" timestamp(3) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"users\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"users\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"users\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "table.whatsapp_sessions",
+    "label": "Create table \"whatsapp_sessions\"",
+    "summary": "Creates table \"whatsapp_sessions\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "table",
+        "name": "whatsapp_sessions"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure table \"whatsapp_sessions\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"whatsapp_sessions\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "table \"whatsapp_sessions\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create table \"whatsapp_sessions\"",
+        "sql": "CREATE TABLE \"public\".\"whatsapp_sessions\" (\n  \"createdAt\" timestamp(3) DEFAULT (now()) NOT NULL,\n  \"creds\" jsonb,\n  \"id\" SERIAL NOT NULL,\n  \"inbox\" int4,\n  \"keys\" jsonb,\n  \"licensee\" int4 NOT NULL,\n  \"updatedAt\" timestamp(3) NOT NULL,\n  PRIMARY KEY (\"id\")\n)",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify table \"whatsapp_sessions\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3))) AS \"result\"",
+        "params": [
+          "\"public\".\"whatsapp_sessions\"",
+          "r",
+          "p"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "table \"whatsapp_sessions\""
+        }
+      }
+    ]
+  },
+  {
+    "id": "index.departments.departments_departmentToken_key",
+    "label": "Create index \"departments_departmentToken_key\" on \"departments\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "departments_departmentToken_key",
+        "table": "departments"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"departments_departmentToken_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"departments_departmentToken_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"departments_departmentToken_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"departments_departmentToken_key\"",
+        "sql": "CREATE UNIQUE INDEX \"departments_departmentToken_key\" ON \"public\".\"departments\" (\"departmentToken\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"departments_departmentToken_key\" exists on \"departments\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"departments_departmentToken_key\"",
+          "i",
+          "I",
+          "\"public\".\"departments\"",
+          "btree",
+          "[\"departmentToken\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.inboxes.inboxes_inboxToken_key",
+    "label": "Create index \"inboxes_inboxToken_key\" on \"inboxes\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "inboxes_inboxToken_key",
+        "table": "inboxes"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"inboxes_inboxToken_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"inboxes_inboxToken_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"inboxes_inboxToken_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"inboxes_inboxToken_key\"",
+        "sql": "CREATE UNIQUE INDEX \"inboxes_inboxToken_key\" ON \"public\".\"inboxes\" (\"inboxToken\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"inboxes_inboxToken_key\" exists on \"inboxes\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"inboxes_inboxToken_key\"",
+          "i",
+          "I",
+          "\"public\".\"inboxes\"",
+          "btree",
+          "[\"inboxToken\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.licensees.licensees_apiToken_key",
+    "label": "Create index \"licensees_apiToken_key\" on \"licensees\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "licensees_apiToken_key",
+        "table": "licensees"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"licensees_apiToken_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"licensees_apiToken_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"licensees_apiToken_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"licensees_apiToken_key\"",
+        "sql": "CREATE UNIQUE INDEX \"licensees_apiToken_key\" ON \"public\".\"licensees\" (\"apiToken\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"licensees_apiToken_key\" exists on \"licensees\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"licensees_apiToken_key\"",
+          "i",
+          "I",
+          "\"public\".\"licensees\"",
+          "btree",
+          "[\"apiToken\"]",
+          "[0]"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "index.users.users_email_key",
+    "label": "Create index \"users_email_key\" on \"users\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "index",
+        "name": "users_email_key",
+        "table": "users"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure index \"users_email_key\" does not exist",
+        "sql": "SELECT (to_regclass($1)) IS NULL AS \"result\"",
+        "params": [
+          "\"public\".\"users_email_key\""
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "index \"users_email_key\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "create index \"users_email_key\"",
+        "sql": "CREATE UNIQUE INDEX \"users_email_key\" ON \"public\".\"users\" (\"email\")",
+        "params": []
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify index \"users_email_key\" exists on \"users\" with the planned definition",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_class\" AS \"c\" INNER JOIN \"pg_index\" AS \"i\" ON \"i\".\"indexrelid\" = \"c\".\"oid\" INNER JOIN \"pg_am\" AS \"m\" ON \"m\".\"oid\" = \"c\".\"relam\" WHERE (\"c\".\"oid\" = to_regclass($1) AND (\"c\".\"relkind\" = $2 OR \"c\".\"relkind\" = $3) AND \"i\".\"indrelid\" = to_regclass($4) AND \"i\".\"indisunique\" AND \"m\".\"amname\" = $5 AND ((\"i\".\"indexprs\" IS NULL AND (SELECT coalesce(jsonb_agg(key_attribute.attname ORDER BY key_column.position), '[]'::jsonb) FROM unnest(\"i\".\"indkey\"::int2[]) WITH ORDINALITY AS key_column(attnum, position) JOIN pg_attribute key_attribute ON key_attribute.attrelid = \"i\".\"indrelid\" AND key_attribute.attnum = key_column.attnum) = ($6)::jsonb) AND (SELECT coalesce(jsonb_agg(key_option.option ORDER BY key_option.position), '[]'::jsonb) FROM unnest(\"i\".\"indoption\"::int2[]) WITH ORDINALITY AS key_option(option, position)) = ($7)::jsonb) AND \"i\".\"indpred\" IS NULL)) AS \"result\"",
+        "params": [
+          "\"public\".\"users_email_key\"",
+          "i",
+          "I",
+          "\"public\".\"users\"",
+          "btree",
+          "[\"email\"]",
+          "[0]"
+        ]
+      }
+    ]
+  }
+]

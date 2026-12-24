@@ -1,4 +1,6 @@
 import { randomBytes } from 'crypto'
+import { all } from '@prisma/orm-postgres/orm-client'
+import { buildPredicate } from './prismaWhere'
 
 // 24-hex-char string used as a legacy identifier for in-memory records.
 function generateObjectId(): string {
@@ -447,8 +449,9 @@ class RepositoryMemory<T> extends Repository<T> implements IRepository<T> {
 }
 
 class PrismaRepository<T> implements IRepository<T> {
-  delegate(): any {
-    throw new Error('PrismaRepository.delegate() must be implemented by subclass')
+  // Prisma 8 model collection, e.g. getDb().orm.public.Body.
+  collection(): any {
+    throw new Error('PrismaRepository.collection() must be implemented by subclass')
   }
 
   // Subclasses list FK integer field names so toWhere/toData can coerce them.
@@ -457,33 +460,36 @@ class PrismaRepository<T> implements IRepository<T> {
   }
 
   async findFirst(params: Record<string, unknown> = {}): Promise<T | null> {
-    return this.fromDB(await this.delegate().findFirst({ where: this.toWhere(params) }))
+    return this.fromDB(await this.filtered(params).first())
   }
 
   async find(params: Record<string, unknown> = {}): Promise<T[]> {
-    return this.fromDBMany(await this.delegate().findMany({ where: this.toWhere(params) }))
+    return this.fromDBMany(await this.filtered(params).all())
   }
 
   async count(params: Record<string, unknown> = {}): Promise<number> {
-    return await this.delegate().count({ where: this.toWhere(params) })
+    const result = await this.filtered(params).aggregate((aggregate: any) => ({ total: aggregate.count() }))
+    return result.total
   }
 
   async create(fields: Partial<T> = {}): Promise<T> {
-    return this.fromDB(await this.delegate().create({ data: this.toData(fields) })) as T
+    return this.fromDB(await this.collection().create(this.toData(fields))) as T
   }
 
   async update(id: string, fields: Partial<T> = {}): Promise<{ acknowledged: boolean }> {
-    await this.delegate().updateMany({ where: { id: parseInt(id, 10) }, data: this.toData(fields) })
+    await this.collection()
+      .where({ id: parseInt(id, 10) })
+      .updateAll(this.toData(fields))
     return { acknowledged: true }
   }
 
   async updateMany(params: Record<string, unknown> = {}, fields: Partial<T> = {}): Promise<{ acknowledged: boolean }> {
-    await this.delegate().updateMany({ where: this.toWhere(params), data: this.toData(fields) })
+    await this.filtered(params).updateAll(this.toData(fields))
     return { acknowledged: true }
   }
 
   async delete(params: Record<string, unknown> = {}): Promise<{ acknowledged: boolean }> {
-    await this.delegate().deleteMany({ where: this.toWhere(params) })
+    await this.filtered(params).deleteAll()
     return { acknowledged: true }
   }
 
@@ -493,9 +499,31 @@ class PrismaRepository<T> implements IRepository<T> {
     const id = rawId != null ? parseInt(String(rawId), 10) : undefined
     const data = this.toData(doc)
     if (id && !isNaN(id)) {
-      return this.fromDB(await this.delegate().upsert({ where: { id }, create: data, update: data })) as T
+      return this.fromDB(await this.collection().upsert({ create: { id, ...data }, update: data })) as T
     }
-    return this.fromDB(await this.delegate().create({ data })) as T
+    return this.fromDB(await this.collection().create(data)) as T
+  }
+
+  // Ordered (oldest first by default), optionally paginated; page is 1-based and only applied together with limit.
+  protected async findPaged(
+    params: Record<string, unknown>,
+    { page, limit }: { page?: number; limit?: number } = {},
+    orderField = 'createdAt',
+    direction: 'asc' | 'desc' = 'asc',
+  ): Promise<any[]> {
+    let query = this.filtered(params).orderBy((row: any) => row[orderField][direction]())
+    if (page != null && limit != null) query = query.offset((page - 1) * limit).limit(limit)
+    return this.fromDBMany(await query.all())
+  }
+
+  // An empty params object matches every row, as it did on Prisma 7; the explicit all() keeps writes allowed.
+  protected filtered(params: Record<string, unknown> = {}): any {
+    return this.collection().where(buildPredicate(this.toWhereInput(params), this.fkFields()) ?? all())
+  }
+
+  private toWhereInput(params: Record<string, unknown>): Record<string, unknown> {
+    const { _id, ...rest } = params ?? {}
+    return _id === undefined ? rest : { ...rest, id: _id != null ? parseInt(String(_id), 10) : _id }
   }
 
   // _id is the stringified integer id so existing application code keeps working
@@ -533,6 +561,9 @@ class PrismaRepository<T> implements IRepository<T> {
     delete result._id
     delete result.__v
     delete result.id
+    for (const key of Object.keys(result)) {
+      if (result[key] === undefined) delete result[key]
+    }
     const fks = this.fkFields()
     for (const field of fks) {
       if (result[field] != null) {

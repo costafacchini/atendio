@@ -1,13 +1,13 @@
 import { RepositoryMemory, PrismaRepository } from './repository'
 import { IWhatsappSession } from '../../types'
-import { getPrismaClient } from '../../config/postgres'
+import { getDb } from '../../config/postgres'
 import { tryGetActiveRepositories } from './activeState'
 
 class WhatsappSessionRepositoryMemory extends RepositoryMemory<IWhatsappSession> {}
 
 class PrismaWhatsappSessionDatabaseRepository extends PrismaRepository<IWhatsappSession> {
-  delegate() {
-    return getPrismaClient().whatsappSession
+  collection() {
+    return getDb().orm.public.WhatsappSession
   }
   protected fkFields() {
     return ['licensee', 'inbox']

@@ -1,7 +1,7 @@
 import { RepositoryMemory, PrismaRepository, matchesFilter, sortRecords } from './repository'
 import { requireDependency } from '../helpers/RequireDependency'
 import { ITemplate } from '../../types'
-import { getPrismaClient } from '../../config/postgres'
+import { getDb } from '../../config/postgres'
 import { tryGetActiveRepositories } from './activeState'
 
 class TemplateRepositoryMemory extends RepositoryMemory<ITemplate> {
@@ -44,8 +44,8 @@ async function createTemplate(fields: any, { templateRepository }: { templateRep
 }
 
 class PrismaTemplateDatabaseRepository extends PrismaRepository<ITemplate> {
-  delegate() {
-    return getPrismaClient().template
+  collection() {
+    return getDb().orm.public.Template
   }
   protected fkFields() {
     return ['licensee']
@@ -70,13 +70,7 @@ class PrismaTemplateDatabaseRepository extends PrismaRepository<ITemplate> {
         { namespace: { contains: expression, mode: 'insensitive' } },
       ]
     }
-    const query: any = { where, orderBy: { createdAt: 'asc' } }
-    if (page != null && limit != null) {
-      query.skip = (page - 1) * limit
-      query.take = limit
-    }
-    const records = await getPrismaClient().template.findMany(query)
-    return this.fromDBMany(records) as unknown as ITemplate[]
+    return (await this.findPaged(where, { page, limit })) as unknown as ITemplate[]
   }
 }
 

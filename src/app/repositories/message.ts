@@ -1,10 +1,10 @@
 import { v4 as uuidv4 } from 'uuid'
-import { Prisma } from '../../../generated/prisma/client'
 import { IRepository, RepositoryMemory, PrismaRepository, comparableValue, sortRecords } from './repository'
 import { replace } from '../helpers/Emoji'
 import { requireDependency } from '../helpers/RequireDependency'
 import { IMessage, MessageKind, MessageDestination } from '../../types'
-import { getPrismaClient } from '../../config/postgres'
+import { getDb } from '../../config/postgres'
+import { sql, trustedSql, emptySql, intList, queryRows, CODEC } from './rawSql'
 import { tryGetActiveRepositories } from './activeState'
 
 // Prisma `where` clause that excludes the system "chat closed" message used by the agent UI.
@@ -13,7 +13,7 @@ const EXCLUDE_SYSTEM_CLOSE_WHERE = {
   NOT: { AND: [{ kind: 'text' }, { text: 'Chat encerrado pelo agente' }] },
 }
 
-// Raw SQL fragment for the same filter, used inside $queryRaw templates.
+// Raw SQL fragment for the same filter, used inside raw SQL templates.
 const EXCLUDE_SYSTEM_CLOSE_SQL = `NOT (kind = 'text' AND text = 'Chat encerrado pelo agente')`
 
 export interface IMessageRepository extends IRepository<IMessage> {
@@ -243,8 +243,8 @@ class MessageRepositoryMemory extends RepositoryMemory<IMessage> {
 }
 
 class PrismaMessageDatabaseRepository extends PrismaRepository<IMessage> {
-  delegate() {
-    return getPrismaClient().message
+  collection() {
+    return getDb().orm.public.Message
   }
   protected fkFields() {
     return ['licensee', 'contact', 'room', 'department', 'inbox', 'trigger']
@@ -264,9 +264,7 @@ class PrismaMessageDatabaseRepository extends PrismaRepository<IMessage> {
   // params are Prisma-native where clauses, e.g. { sended: true, createdAt: { gte: d1, lt: d2 } }.
   // The EXCLUDE_SYSTEM_CLOSE_WHERE filter is always applied.
   async countMessages(params: Record<string, unknown> = {}): Promise<number> {
-    return await getPrismaClient().message.count({
-      where: { ...EXCLUDE_SYSTEM_CLOSE_WHERE, ...(params as any) },
-    })
+    return await this.count({ ...EXCLUDE_SYSTEM_CLOSE_WHERE, ...params })
   }
 
   // Returns message counts grouped by calendar day (UTC) within [startDate, endDate).
@@ -275,19 +273,22 @@ class PrismaMessageDatabaseRepository extends PrismaRepository<IMessage> {
     startDate: Date,
     endDate: Date,
   ): Promise<{ _id: string; count: number }[]> {
-    const licenseeFilter = licenseeId != null ? Prisma.sql`AND licensee = ${licenseeId}` : Prisma.sql``
-    return await getPrismaClient().$queryRaw<{ _id: string; count: number }[]>`
+    const licenseeFilter = licenseeId != null ? sql`AND licensee = ${licenseeId}` : emptySql
+    return await queryRows<{ _id: string; count: number }>(
+      sql`
       SELECT
         TO_CHAR("createdAt" AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS "_id",
         COUNT(*)::int AS count
       FROM messages
-      WHERE ${Prisma.raw(EXCLUDE_SYSTEM_CLOSE_SQL)}
+      WHERE ${trustedSql(EXCLUDE_SYSTEM_CLOSE_SQL)}
         AND "createdAt" >= ${startDate}
         AND "createdAt" < ${endDate}
         ${licenseeFilter}
       GROUP BY 1
       ORDER BY 1
-    `
+    `,
+      { _id: CODEC.text, count: CODEC.int4 },
+    )
   }
 
   // Returns message counts grouped by hour (UTC) within [startDate, endDate).
@@ -296,52 +297,61 @@ class PrismaMessageDatabaseRepository extends PrismaRepository<IMessage> {
     startDate: Date,
     endDate: Date,
   ): Promise<{ _id: string; count: number }[]> {
-    const licenseeFilter = licenseeId != null ? Prisma.sql`AND licensee = ${licenseeId}` : Prisma.sql``
-    return await getPrismaClient().$queryRaw<{ _id: string; count: number }[]>`
+    const licenseeFilter = licenseeId != null ? sql`AND licensee = ${licenseeId}` : emptySql
+    return await queryRows<{ _id: string; count: number }>(
+      sql`
       SELECT
         TO_CHAR("createdAt" AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24') AS "_id",
         COUNT(*)::int AS count
       FROM messages
-      WHERE ${Prisma.raw(EXCLUDE_SYSTEM_CLOSE_SQL)}
+      WHERE ${trustedSql(EXCLUDE_SYSTEM_CLOSE_SQL)}
         AND "createdAt" >= ${startDate}
         AND "createdAt" < ${endDate}
         ${licenseeFilter}
       GROUP BY 1
       ORDER BY 1
-    `
+    `,
+      { _id: CODEC.text, count: CODEC.int4 },
+    )
   }
 
   // Returns the average seconds between createdAt and sendedAt for messages sent within the window.
   async avgQueueTime(licenseeId: number | null, startDate: Date, endDate: Date): Promise<number> {
-    const licenseeFilter = licenseeId != null ? Prisma.sql`AND licensee = ${licenseeId}` : Prisma.sql``
-    const rows = await getPrismaClient().$queryRaw<{ avg: number | null }[]>`
+    const licenseeFilter = licenseeId != null ? sql`AND licensee = ${licenseeId}` : emptySql
+    const rows = await queryRows<{ avg: number | null }>(
+      sql`
       SELECT AVG(EXTRACT(EPOCH FROM ("sendedAt" - "createdAt")))::float AS avg
       FROM messages
-      WHERE ${Prisma.raw(EXCLUDE_SYSTEM_CLOSE_SQL)}
+      WHERE ${trustedSql(EXCLUDE_SYSTEM_CLOSE_SQL)}
         AND "sendedAt" IS NOT NULL
         AND "createdAt" >= ${startDate}
         AND "createdAt" < ${endDate}
         ${licenseeFilter}
-    `
+    `,
+      { avg: { codecId: CODEC.float8, nullable: true } },
+    )
     return parseFloat((rows[0]?.avg ?? 0).toFixed(2))
   }
 
   // Returns the average number of messages per room for messages created within the window.
   async avgMessagesPerRoom(licenseeId: number | null, startDate: Date, endDate: Date): Promise<number> {
-    const licenseeFilter = licenseeId != null ? Prisma.sql`AND licensee = ${licenseeId}` : Prisma.sql``
-    const rows = await getPrismaClient().$queryRaw<{ avg: number | null }[]>`
+    const licenseeFilter = licenseeId != null ? sql`AND licensee = ${licenseeId}` : emptySql
+    const rows = await queryRows<{ avg: number | null }>(
+      sql`
       SELECT COALESCE(AVG(cnt)::float, 0) AS avg
       FROM (
         SELECT COUNT(*) AS cnt
         FROM messages
         WHERE room IS NOT NULL
-          AND ${Prisma.raw(EXCLUDE_SYSTEM_CLOSE_SQL)}
+          AND ${trustedSql(EXCLUDE_SYSTEM_CLOSE_SQL)}
           AND "createdAt" >= ${startDate}
           AND "createdAt" < ${endDate}
           ${licenseeFilter}
         GROUP BY room
       ) sub
-    `
+    `,
+      { avg: { codecId: CODEC.float8, nullable: true } },
+    )
     return parseFloat((rows[0]?.avg ?? 0).toFixed(2))
   }
 
@@ -349,55 +359,53 @@ class PrismaMessageDatabaseRepository extends PrismaRepository<IMessage> {
   // Uses DISTINCT ON for a single efficient pass — Postgres-specific.
   async lastMessagePerRoom(roomIds: number[]): Promise<{ room: number; text: string | null; createdAt: Date }[]> {
     if (roomIds.length === 0) return []
-    return await getPrismaClient().$queryRaw<{ room: number; text: string | null; createdAt: Date }[]>(
-      Prisma.sql`
+    return await queryRows<{ room: number; text: string | null; createdAt: Date }>(
+      sql`
         SELECT DISTINCT ON (room) room, text, "createdAt"
         FROM messages
-        WHERE room = ANY(${roomIds})
-          AND ${Prisma.raw(EXCLUDE_SYSTEM_CLOSE_SQL)}
+        WHERE room IN (${intList(roomIds)})
+          AND ${trustedSql(EXCLUDE_SYSTEM_CLOSE_SQL)}
         ORDER BY room, "createdAt" DESC
       `,
+      {
+        room: CODEC.int4,
+        text: { codecId: CODEC.text, nullable: true },
+        createdAt: CODEC.timestamp,
+      },
     )
   }
 
   async countForRoom(roomId: number): Promise<number> {
-    return await getPrismaClient().message.count({ where: { room: roomId } })
+    return await this.count({ room: roomId })
   }
 
   // Returns a page of messages for a room, ordered oldest-first.
   // Fetches limit + 1 so the caller can detect whether a next page exists.
   async findPagedForRoom(roomId: number, page: number, limit: number): Promise<any[]> {
-    return await getPrismaClient().message.findMany({
-      where: { room: roomId },
-      orderBy: { createdAt: 'asc' },
-      skip: (page - 1) * limit,
-      take: limit + 1,
-    })
+    return await this.filtered({ room: roomId })
+      .orderBy((row: any) => row.createdAt.asc())
+      .offset((page - 1) * limit)
+      .limit(limit + 1)
+      .all()
   }
 
   async findFailed(startDate: Date | string, endDate: Date | string, licenseeId: string): Promise<IMessage[]> {
     const licId = parseInt(String(licenseeId), 10)
-    const records = await getPrismaClient().message.findMany({
-      where: {
-        sended: false,
-        createdAt: { gte: new Date(startDate), lt: new Date(endDate) },
-        licensee: licId,
-        NOT: { text: 'Chat encerrado pelo agente' },
-      },
-    })
-    return this.fromDBMany(records) as unknown as IMessage[]
+    return (await this.find({
+      sended: false,
+      createdAt: { gte: new Date(startDate), lt: new Date(endDate) },
+      licensee: licId,
+      NOT: { text: 'Chat encerrado pelo agente' },
+    })) as IMessage[]
   }
 
   async findSended(startDate: Date | string, endDate: Date | string, licenseeId: string): Promise<IMessage[]> {
     const licId = parseInt(String(licenseeId), 10)
-    const records = await getPrismaClient().message.findMany({
-      where: {
-        sended: true,
-        createdAt: { gte: new Date(startDate), lt: new Date(endDate) },
-        licensee: licId,
-      },
-    })
-    return this.fromDBMany(records) as unknown as IMessage[]
+    return (await this.find({
+      sended: true,
+      createdAt: { gte: new Date(startDate), lt: new Date(endDate) },
+      licensee: licId,
+    })) as IMessage[]
   }
 
   async findManyMessages({
@@ -438,14 +446,8 @@ class PrismaMessageDatabaseRepository extends PrismaRepository<IMessage> {
         where.ignored = { not: true }
       }
     }
-    const orderDir = sortOrder === 'asc' || sortOrder === 1 ? 'asc' : 'desc'
-    const query: any = { where, orderBy: { [sortField]: orderDir } }
-    if (page != null && limit != null) {
-      query.skip = (page - 1) * limit
-      query.take = limit
-    }
-    const records = await getPrismaClient().message.findMany(query)
-    return this.fromDBMany(records) as unknown as IMessage[]
+    const direction = sortOrder === 'asc' || sortOrder === 1 ? 'asc' : 'desc'
+    return (await this.findPaged(where, { page, limit }, sortField, direction)) as IMessage[]
   }
 
   async countManyMessages({
@@ -478,18 +480,11 @@ class PrismaMessageDatabaseRepository extends PrismaRepository<IMessage> {
         where.ignored = { not: true }
       }
     }
-    return await getPrismaClient().message.count({ where })
+    return await this.count(where)
   }
 
   async findScheduledPending(now: Date): Promise<IMessage[]> {
-    const records = await getPrismaClient().message.findMany({
-      where: {
-        scheduledAt: { gt: now },
-        sended: false,
-        ignored: false,
-      },
-    })
-    return this.fromDBMany(records) as unknown as IMessage[]
+    return (await this.find({ scheduledAt: { gt: now }, sended: false, ignored: false })) as IMessage[]
   }
 
   async groupByLicenseeAndDay(
@@ -497,9 +492,9 @@ class PrismaMessageDatabaseRepository extends PrismaRepository<IMessage> {
     endDate: Date | string,
     licenseeId?: string,
   ): Promise<{ _id: string; days: { date: string; count: number }[] }[]> {
-    const licenseeFilter =
-      licenseeId != null ? Prisma.sql`AND licensee = ${parseInt(String(licenseeId), 10)}` : Prisma.sql``
-    const rows = await getPrismaClient().$queryRaw<{ licensee_id: bigint; day: string; count: bigint }[]>`
+    const licenseeFilter = licenseeId != null ? sql`AND licensee = ${parseInt(String(licenseeId), 10)}` : emptySql
+    const rows = await queryRows<{ licensee_id: number; day: string; count: bigint | number }>(
+      sql`
       SELECT
         licensee AS licensee_id,
         TO_CHAR("createdAt" AT TIME ZONE 'UTC', 'YYYY-MM-DD') AS day,
@@ -510,7 +505,9 @@ class PrismaMessageDatabaseRepository extends PrismaRepository<IMessage> {
         ${licenseeFilter}
       GROUP BY licensee, day
       ORDER BY licensee, day
-    `
+    `,
+      { licensee_id: CODEC.int4, day: CODEC.text, count: CODEC.int8 },
+    )
     const grouped = new Map<string, { date: string; count: number }[]>()
     for (const row of rows) {
       const key = String(row.licensee_id)

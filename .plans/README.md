@@ -24,7 +24,6 @@ Git-native Markdown plans for multi-step work.
 |---|------|--------|--------|-------------|
 | 5 | [Ecomanda Fly.io Deploy](./ecomanda-flyio/overview.md) | `ecomanda-flyio/` | not-started | Deploy on Fly.io single 1 GB VM (server + worker), replacing Heroku — 3 phases, 4 tasks |
 | 6 | [Wppconnect WhatsApp Plugin](./wppconnect-plugin/overview.md) | `wppconnect-plugin/` | not-started | Puppeteer-based `@wppconnect-team/wppconnect` messenger plugin, alternative to Baileys — 4 phases, 8 tasks |
-| 7 | [Prisma 8 Migration](./prisma-8-migration/overview.md) | `prisma-8-migration/` | not-started | Move from Prisma ORM 7 (behind `@prisma/prisma7`) to Prisma ORM 8 incrementally, then remove v7 — 4 phases, 9 tasks |
 
 ---
 
@@ -58,6 +57,7 @@ Git-native Markdown plans for multi-step work.
 | 22 | [MongoDB → PostgreSQL](./mongo-to-postgres/overview.md) | `mongo-to-postgres/` | 2026-08-08 | Migrate all persistent data from MongoDB/Mongoose to PostgreSQL/Prisma using dual-write strategy |
 | 23 | [Backend Type Narrowing](./type-backend/overview.md) | `type-backend/` | 2026-08-07 | Replace `any` with interfaces across models, repositories, use cases, controllers, and plugins — 3 phases, 11 tasks |
 | 24 | [Remove Plugin Fields from Licensee](./licensee-plugin-fields-to-inbox/overview.md) | `licensee-plugin-fields-to-inbox/` | 2026-08-13 | Remove 7 plugin fields from Licensee model; migrate all consumers to read from Inbox instead — 3 phases, 6 tasks |
+| 25 | [Prisma 8 Migration](./prisma-8-migration/overview.md) | `prisma-8-migration/` | 2026-12-24 | Move from Prisma ORM 7 (behind `@prisma/prisma7`) to Prisma ORM 8, then remove v7 — 4 phases, 10 tasks |
 | 25 | [Schedule Message](./schedule-message/overview.md) | `schedule-message/` | 2026-08-24 | Allow agents to schedule a Chat message for future delivery via BullMQ delay — 3 phases, 8 tasks |
 | 26 | [Local Chat — File Sending](./local-chat-files/overview.md) | `local-chat-files/` | 2026-10-08 | Agent file upload in the admin Chat panel via LocalStorage/S3; image/video/audio/document rendering — 3 phases, 8 tasks |
 | 27 | [360dialog Cloud API Migration](./dialog-cloud-api-migration/overview.md) | `dialog-cloud-api-migration/` | 2026-10-30 | Migrate Dialog messenger plugin from retired waba.360dialog.io On-Premise API to Cloud API (waba-v2.360dialog.io) — issue #3346 — 3 phases, 6 tasks |

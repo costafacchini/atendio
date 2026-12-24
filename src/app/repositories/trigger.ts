@@ -2,7 +2,7 @@ import { RepositoryMemory, PrismaRepository, sortRecords } from './repository'
 import _ from 'lodash'
 import { requireDependency } from '../helpers/RequireDependency'
 import { ITrigger } from '../../types'
-import { getPrismaClient } from '../../config/postgres'
+import { getDb } from '../../config/postgres'
 import { tryGetActiveRepositories } from './activeState'
 
 class TriggerRepositoryMemory extends RepositoryMemory<ITrigger> {
@@ -57,8 +57,8 @@ async function getAllTriggerBy(filters: any, order: any = {}, { triggerRepositor
 }
 
 class PrismaTriggerDatabaseRepository extends PrismaRepository<ITrigger> {
-  delegate() {
-    return getPrismaClient().trigger
+  collection() {
+    return getDb().orm.public.Trigger
   }
 
   protected fkFields() {
@@ -85,13 +85,7 @@ class PrismaTriggerDatabaseRepository extends PrismaRepository<ITrigger> {
       const fields = ['name', 'expression', 'catalogMulti', 'catalogSingle', 'textReplyButton', 'messagesList', 'text']
       where.OR = fields.map((field) => ({ [field]: { contains: expression, mode: 'insensitive' } }))
     }
-    const query: any = { where, orderBy: { createdAt: 'asc' } }
-    if (page != null && limit != null) {
-      query.skip = (page - 1) * limit
-      query.take = limit
-    }
-    const records = await getPrismaClient().trigger.findMany(query)
-    return this.fromDBMany(records) as unknown as ITrigger[]
+    return (await this.findPaged(where, { page, limit })) as unknown as ITrigger[]
   }
 }
 

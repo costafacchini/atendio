@@ -1,7 +1,8 @@
 // Integration tests for PrismaDepartmentDatabaseRepository.
 // Requires RUN_POSTGRES_TESTS=1 and a reachable DATABASE_URL.
 import { PrismaDepartmentDatabaseRepository } from './department'
-import { connectPostgres, disconnectPostgres, getPrismaClient } from '../../config/postgres'
+import { connectPostgres, disconnectPostgres } from '../../config/postgres'
+import { specDb } from './specDb'
 
 const describeIf = process.env['RUN_POSTGRES_TESTS'] === '1' ? describe : describe.skip
 
@@ -10,19 +11,19 @@ describeIf('PrismaDepartmentDatabaseRepository', () => {
 
   beforeAll(async () => {
     await connectPostgres()
-    const licensee = await getPrismaClient().licensee.create({
+    const licensee = await specDb.licensee.create({
       data: { name: 'Test Licensee', apiToken: 'tok-department', licenseKind: 'demo', active: true },
     })
     licenseeId = licensee.id
   })
 
   afterAll(async () => {
-    await getPrismaClient().licensee.deleteMany({ where: { apiToken: 'tok-department' } })
+    await specDb.licensee.deleteMany({ where: { apiToken: 'tok-department' } })
     await disconnectPostgres()
   })
 
   afterEach(async () => {
-    await getPrismaClient().department.deleteMany({ where: { licensee: licenseeId } })
+    await specDb.department.deleteMany({ where: { licensee: licenseeId } })
   })
 
   const repo = new PrismaDepartmentDatabaseRepository()
@@ -113,11 +114,11 @@ describeIf('PrismaDepartmentDatabaseRepository', () => {
     const findIdsUserId = 'user-findids-42'
 
     afterEach(async () => {
-      await getPrismaClient().department.deleteMany({ where: { departmentToken: 'tok-findids' } })
+      await specDb.department.deleteMany({ where: { departmentToken: 'tok-findids' } })
     })
 
     it('returns department IDs where users array contains the given userId', async () => {
-      await getPrismaClient().department.create({
+      await specDb.department.create({
         data: {
           name: 'Dept FindIds Test',
           licensee: licenseeId,

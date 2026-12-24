@@ -2,7 +2,8 @@ import 'dotenv/config'
 import 'module-alias/register'
 import moment from 'moment'
 
-import { getPrismaClient } from './src/config/postgres'
+import { getDb } from './src/config/postgres'
+import { buildPredicate } from './src/app/repositories/prismaWhere'
 
 async function schedule() {
   // Destroys bodies older than 3 days that are concluded, to avoid unbounded DB growth.
@@ -12,15 +13,13 @@ async function schedule() {
     const threeDaysAgo = moment().subtract(3, 'days')
     const end = moment(threeDaysAgo).endOf('day')
 
-    const prisma = getPrismaClient()
-    const res = await prisma.body.deleteMany({
-      where: {
-        createdAt: { lt: end.toDate() },
-        kind: 'normal',
-        concluded: true,
-      },
-    })
-    console.log(`Bodies concluded destroyed: ${res.count}`)
+    const concludedOlderThanThreeDays = buildPredicate({
+      createdAt: { lt: end.toDate() },
+      kind: 'normal',
+      concluded: true,
+    })!
+    const destroyed = await getDb().orm.public.Body.where(concludedOlderThanThreeDays).deleteAndCount()
+    console.log(`Bodies concluded destroyed: ${destroyed}`)
   } catch (err) {
     console.log(err)
   }

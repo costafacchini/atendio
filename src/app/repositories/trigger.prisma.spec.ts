@@ -1,7 +1,8 @@
 // Integration tests for PrismaTriggerDatabaseRepository.
 // Requires RUN_POSTGRES_TESTS=1 and a reachable DATABASE_URL.
 import { PrismaTriggerDatabaseRepository } from './trigger'
-import { connectPostgres, disconnectPostgres, getPrismaClient } from '../../config/postgres'
+import { connectPostgres, disconnectPostgres } from '../../config/postgres'
+import { specDb } from './specDb'
 
 const describeIf = process.env['RUN_POSTGRES_TESTS'] === '1' ? describe : describe.skip
 
@@ -10,19 +11,19 @@ describeIf('PrismaTriggerDatabaseRepository', () => {
 
   beforeAll(async () => {
     await connectPostgres()
-    const licensee = await getPrismaClient().licensee.create({
+    const licensee = await specDb.licensee.create({
       data: { name: 'Test Licensee', apiToken: 'tok-trigger', licenseKind: 'demo', active: true },
     })
     licenseeId = licensee.id
   })
 
   afterAll(async () => {
-    await getPrismaClient().licensee.deleteMany({ where: { apiToken: 'tok-trigger' } })
+    await specDb.licensee.deleteMany({ where: { apiToken: 'tok-trigger' } })
     await disconnectPostgres()
   })
 
   afterEach(async () => {
-    await getPrismaClient().trigger.deleteMany({ where: { licensee: licenseeId } })
+    await specDb.trigger.deleteMany({ where: { licensee: licenseeId } })
   })
 
   const repo = new PrismaTriggerDatabaseRepository()
@@ -89,6 +90,33 @@ describeIf('PrismaTriggerDatabaseRepository', () => {
       await repo.delete({ expression: baseFields.expression, licensee: licenseeId })
       const found = await repo.findFirst({ expression: baseFields.expression, licensee: licenseeId })
       expect(found).toBeNull()
+    })
+  })
+
+  describe('#findManyTriggers', () => {
+    const seedExpressions = async (expressions: string[]) => {
+      for (const expression of expressions)
+        await repo.create({ ...baseFields, expression, licensee: licenseeId } as any)
+    }
+
+    it('returns the licensee triggers oldest first', async () => {
+      await seedExpressions(['alpha', 'beta', 'gamma'])
+      const found = await repo.findManyTriggers({ licensee: String(licenseeId) })
+      expect(found.map((t: any) => t.expression)).toEqual(['alpha', 'beta', 'gamma'])
+    })
+
+    it('paginates with a 1-based page', async () => {
+      await seedExpressions(['alpha', 'beta', 'gamma'])
+      const found = await repo.findManyTriggers({ licensee: String(licenseeId), page: 2, limit: 1 })
+      expect(found.map((t: any) => t.expression)).toEqual(['beta'])
+    })
+
+    it('filters by expression ignoring case and by kind', async () => {
+      await seedExpressions(['alpha', 'beta'])
+      const byText = await repo.findManyTriggers({ licensee: String(licenseeId), expression: 'ALP' })
+      expect(byText.map((t: any) => t.expression)).toEqual(['alpha'])
+      const byKind = await repo.findManyTriggers({ licensee: String(licenseeId), kind: 'nonexistent' })
+      expect(byKind).toEqual([])
     })
   })
 })

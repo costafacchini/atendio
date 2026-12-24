@@ -3,7 +3,7 @@ import moment from 'moment-timezone'
 import { NormalizePhone } from '../helpers/NormalizePhone'
 import { requireDependency } from '../helpers/RequireDependency'
 import { IContact } from '../../types'
-import { getPrismaClient } from '../../config/postgres'
+import { getDb } from '../../config/postgres'
 import { tryGetActiveRepositories } from './activeState'
 
 class ContactRepositoryMemory extends RepositoryMemory<IContact> {
@@ -134,8 +134,8 @@ class ContactRepositoryMemory extends RepositoryMemory<IContact> {
 }
 
 class PrismaContactDatabaseRepository extends PrismaRepository<IContact> {
-  delegate() {
-    return getPrismaClient().contact
+  collection() {
+    return getDb().orm.public.Contact
   }
   protected fkFields() {
     return ['licensee']
@@ -147,11 +147,8 @@ class PrismaContactDatabaseRepository extends PrismaRepository<IContact> {
   }
 
   async findIds(params: Record<string, unknown> = {}): Promise<number[]> {
-    const records = await getPrismaClient().contact.findMany({
-      where: this.toWhere(params) as any,
-      select: { id: true },
-    })
-    return records.map((r) => r.id)
+    const records = await this.filtered(params).select('id').all()
+    return records.map((record: { id: number }) => record.id)
   }
 
   async findManyContacts({
@@ -198,27 +195,17 @@ class PrismaContactDatabaseRepository extends PrismaRepository<IContact> {
       where.OR = words.flatMap((word) => fields.map((field) => ({ [field]: { contains: word, mode: 'insensitive' } })))
     }
 
-    const query: any = { where, orderBy: { createdAt: 'asc' } }
-    if (page != null && limit != null) {
-      query.skip = (page - 1) * limit
-      query.take = limit
-    }
-    const records = await getPrismaClient().contact.findMany(query)
-    return this.fromDBMany(records) as unknown as IContact[]
+    return (await this.findPaged(where, { page, limit })) as unknown as IContact[]
   }
 
   async findByIds(ids: (string | number)[]): Promise<IContact[]> {
     const intIds = ids.map((id) => parseInt(String(id), 10)).filter((id) => !isNaN(id))
     if (intIds.length === 0) return []
-    const records = await getPrismaClient().contact.findMany({ where: { id: { in: intIds } } })
-    return this.fromDBMany(records) as unknown as IContact[]
+    return (await this.find({ id: { in: intIds } })) as IContact[]
   }
 
   async deactivateGroupsForLicensee(licenseeId: string) {
-    await getPrismaClient().contact.updateMany({
-      where: { licensee: parseInt(String(licenseeId), 10), isGroup: true },
-      data: { active: false },
-    })
+    await this.updateMany({ licensee: licenseeId, isGroup: true }, { active: false } as Partial<IContact>)
   }
 
   async getContactByNumber(number: any, licenseeId: any) {

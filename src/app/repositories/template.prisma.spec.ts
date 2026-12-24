@@ -1,7 +1,8 @@
 // Integration tests for PrismaTemplateDatabaseRepository.
 // Requires RUN_POSTGRES_TESTS=1 and a reachable DATABASE_URL.
 import { PrismaTemplateDatabaseRepository } from './template'
-import { connectPostgres, disconnectPostgres, getPrismaClient } from '../../config/postgres'
+import { connectPostgres, disconnectPostgres } from '../../config/postgres'
+import { specDb } from './specDb'
 
 const describeIf = process.env['RUN_POSTGRES_TESTS'] === '1' ? describe : describe.skip
 
@@ -10,19 +11,19 @@ describeIf('PrismaTemplateDatabaseRepository', () => {
 
   beforeAll(async () => {
     await connectPostgres()
-    const licensee = await getPrismaClient().licensee.create({
+    const licensee = await specDb.licensee.create({
       data: { name: 'Test Licensee', apiToken: 'tok-template', licenseKind: 'demo', active: true },
     })
     licenseeId = licensee.id
   })
 
   afterAll(async () => {
-    await getPrismaClient().licensee.deleteMany({ where: { apiToken: 'tok-template' } })
+    await specDb.licensee.deleteMany({ where: { apiToken: 'tok-template' } })
     await disconnectPostgres()
   })
 
   afterEach(async () => {
-    await getPrismaClient().template.deleteMany({ where: { licensee: licenseeId } })
+    await specDb.template.deleteMany({ where: { licensee: licenseeId } })
   })
 
   const repo = new PrismaTemplateDatabaseRepository()
@@ -88,6 +89,30 @@ describeIf('PrismaTemplateDatabaseRepository', () => {
       await repo.delete({ name: baseFields.name, licensee: licenseeId })
       const found = await repo.findFirst({ name: baseFields.name, licensee: licenseeId })
       expect(found).toBeNull()
+    })
+  })
+
+  describe('#findManyTemplates', () => {
+    const seedNamed = async (names: string[]) => {
+      for (const name of names) await repo.create({ ...baseFields, name, licensee: licenseeId } as any)
+    }
+
+    it('returns the licensee templates oldest first', async () => {
+      await seedNamed(['Alpha', 'Beta', 'Gamma'])
+      const found = await repo.findManyTemplates({ licensee: String(licenseeId) })
+      expect(found.map((t: any) => t.name)).toEqual(['Alpha', 'Beta', 'Gamma'])
+    })
+
+    it('paginates with a 1-based page', async () => {
+      await seedNamed(['Alpha', 'Beta', 'Gamma'])
+      const found = await repo.findManyTemplates({ licensee: String(licenseeId), page: 2, limit: 1 })
+      expect(found.map((t: any) => t.name)).toEqual(['Beta'])
+    })
+
+    it('filters by expression ignoring case', async () => {
+      await seedNamed(['Alpha', 'Beta'])
+      const found = await repo.findManyTemplates({ licensee: String(licenseeId), expression: 'ALP' })
+      expect(found.map((t: any) => t.name)).toEqual(['Alpha'])
     })
   })
 })
