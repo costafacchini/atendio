@@ -107,7 +107,7 @@
     "multer": "2.5.0",
     "newrelic": "14.16.0",
     "node-notifier": "12.1.0",
-    "nodemon": "3.1.14",
+    "nodemon": "3.1.15",
     "pg": "8.23.1",
     "rate-limit-redis": "6.0.2",
     "rollbar": "4.2.1",
