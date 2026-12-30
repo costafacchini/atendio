@@ -5056,10 +5056,10 @@ buffer@^6.0.3:
     base64-js "^1.3.1"
     ieee754 "^1.2.1"
 
-bullmq@6.9.4:
-  version "6.9.4"
-  resolved "https://registry.yarnpkg.com/bullmq/-/bullmq-6.9.4.tgz#41b51334e0fa7a093b51818aa7235f194b1365db"
-  integrity sha512-HGHRuDZKw0r5T3WKg2+n3pz3okvaxu9LFBBkzizVqgsoS7+2jrUwfSISZB6ZN0Rxb/G2BanBNgjeo6wBpYv5ng==
+bullmq@6.9.9:
+  version "6.9.9"
+  resolved "https://registry.yarnpkg.com/bullmq/-/bullmq-6.9.9.tgz#4d8734c121c383141d52293d4277fe0f0055d946"
+  integrity sha512-XRiGhQOdoTu0QW2ISqfdaCTSkAaGHLrut2ZQpoxFdKHO1zs9ahciN5W8yO2d6gUGlxycTi0ysV+2KzqpQp0ydA==
   dependencies:
     cron-parser "5.11.0"
     msgpackr "2.1.4"
