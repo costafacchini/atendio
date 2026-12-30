@@ -114,7 +114,7 @@
     "socket.io": "4.8.4",
     "source-map-support": "^0.5.21",
     "temporal-polyfill": "1.0.9",
-    "tsx": "4.23.16",
+    "tsx": "4.23.18",
     "uuid": "14.0.3",
     "yarn": "1.22.22"
   },
