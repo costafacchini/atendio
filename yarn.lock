@@ -1449,30 +1449,30 @@
   resolved "https://registry.yarnpkg.com/@bcoe/v8-coverage/-/v8-coverage-0.2.3.tgz#75a2e8b51cb758a7553d6804a5932d7aace75c39"
   integrity sha512-0hYQ8SB4Db5zvZB4axdMHGwEaQjkZzFjQiN9LVYvIFB2nSUHW9tYpxWriPrWDASIxiaXax83REcLxuSdnGPZtw==
 
-"@bull-board/api@9.15.1", "@bull-board/api@^9.0.0":
-  version "9.15.1"
-  resolved "https://registry.yarnpkg.com/@bull-board/api/-/api-9.15.1.tgz#abac0a6e5f48f0aaf7fe57037cfbdb1cd0259257"
-  integrity sha512-3mSKs6cI15UhgjmYUINSUe0MC85BQ7B+J9DGX8c5gA8elZ7Do4qMhnM+WCL8ixH6raEhatZnho7gtOwp1bYl+g==
+"@bull-board/api@9.15.2", "@bull-board/api@^9.0.0":
+  version "9.15.2"
+  resolved "https://registry.yarnpkg.com/@bull-board/api/-/api-9.15.2.tgz#7ce76d68485e5530c6a135e7ae8b933d8a2fbae1"
+  integrity sha512-za4MPGDMQ2K4/5MSxgpwYPixCrQt9mH9HgVoTtd0wctl/iUSVejMR3+372VU2Fam935gyJs4bh3dyCsJnA+D+A==
   dependencies:
     redis-info "^3.1.0"
     valibot "^1.6.0"
 
 "@bull-board/express@^9.0.0":
-  version "9.15.1"
-  resolved "https://registry.yarnpkg.com/@bull-board/express/-/express-9.15.1.tgz#e2620ae9e50ff06e34930bb1ad9c5490f307c10b"
-  integrity sha512-nPNC2S3X0g76+ZYci+xsP+D0Xdxyh4T98SdlvcD1YtqQTCP5BCRYQW25Xo6j/DPncXLmbl6buXI5km49v9xNTQ==
+  version "9.15.2"
+  resolved "https://registry.yarnpkg.com/@bull-board/express/-/express-9.15.2.tgz#c0e8f99111d9da07c04b7c27e48279ebf6eb4013"
+  integrity sha512-7oV4XA/zSdZFU3E7WcDOiIqumuCLzESKb4kuRFwzkDrepHfGy1TYoi8f1POdoZnpUOMSCVu+4ft8OUkVCp5bFg==
   dependencies:
-    "@bull-board/api" "9.15.1"
-    "@bull-board/ui" "9.15.1"
+    "@bull-board/api" "9.15.2"
+    "@bull-board/ui" "9.15.2"
     ejs "^7.0.2"
     express "^5.3.0"
 
-"@bull-board/ui@9.15.1", "@bull-board/ui@^9.0.0":
-  version "9.15.1"
-  resolved "https://registry.yarnpkg.com/@bull-board/ui/-/ui-9.15.1.tgz#6069b4ff8eda0a218ac9a9ca40a0cc38d6c02793"
-  integrity sha512-uplxh5Bdcxxncl9NxaNWAaEMhzUcf+ySmiB2MrESaKJiRgycgHHB7bNptWbbVozipKr1tmzxSa5K7uxhzeXfLg==
+"@bull-board/ui@9.15.2", "@bull-board/ui@^9.0.0":
+  version "9.15.2"
+  resolved "https://registry.yarnpkg.com/@bull-board/ui/-/ui-9.15.2.tgz#ab6e3fc015269d03040589242c7271beeabbe6e9"
+  integrity sha512-XzH7vaMDaxiKKUjOKJL6GFppumZ4xpCl+XtIhJ4Sx3QLNXAaykJE4VOPE5vQ7sqOYeVuixREpY1kmLp8AQVeQg==
   dependencies:
-    "@bull-board/api" "9.15.1"
+    "@bull-board/api" "9.15.2"
 
 "@cacheable/memory@^2.2.0", "@cacheable/memory@^2.2.2":
   version "2.2.2"
@@ -4742,6 +4742,11 @@ async-function@^1.0.0:
   resolved "https://registry.yarnpkg.com/async-function/-/async-function-1.0.0.tgz#509c9fca60eaf85034c6829838188e4e4c8ffb2b"
   integrity sha512-hsU18Ae8CDTR6Kgu9DYf0EbCr/a5iGL0rytQDobUcdpYOKokk8LEjVphnXkDkgpi0wYVsqrXuP0bZxJaTqdgoA==
 
+async-generator-function@^1.0.0:
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/async-generator-function/-/async-generator-function-1.0.0.tgz#9bcc76d7fd147171e7ead5d2a2cfc3579c99f28e"
+  integrity sha512-+NAXNqgCrB95ya4Sr66i1CL2hqLVckAk7xwRYWdcm39/ELQ6YNn1aw5r0bdQtqNZgQpEWzc5yc/igXc7aL5SLA==
+
 async-mutex@^0.5.0:
   version "0.5.0"
   resolved "https://registry.yarnpkg.com/async-mutex/-/async-mutex-0.5.0.tgz#353c69a0b9e75250971a64ac203b0ebfddd75482"
@@ -6646,7 +6651,7 @@ generate-function@^2.3.1:
   dependencies:
     is-property "^1.0.2"
 
-generator-function@^2.0.0:
+generator-function@^2.0.0, generator-function@^2.0.1:
   version "2.0.1"
   resolved "https://registry.yarnpkg.com/generator-function/-/generator-function-2.0.1.tgz#0e75dd410d1243687a0ba2e951b94eedb8f737a2"
   integrity sha512-SFdFmIJi+ybC0vjlHN0ZGVGHc3lgE0DxPAT0djjVg+kjOnSqclqmj0KQ7ykTOLP6YxoqOvuAODGdcHJn+43q3g==
@@ -6666,7 +6671,7 @@ get-east-asian-width@^1.5.0:
   resolved "https://registry.yarnpkg.com/get-east-asian-width/-/get-east-asian-width-1.7.0.tgz#7ee99f0bd5ab7c622002deeabba232923726d1d4"
   integrity sha512-XjH1AECxf0giL2V1aU8vKyRR2ppRUb5c0EvT7zuJTokQ74bNo52zOtghqdWIqrhUD79fo3x0WfKZdOqxF6LG1Q==
 
-get-intrinsic@^1.2.4, get-intrinsic@^1.2.5, get-intrinsic@^1.2.6, get-intrinsic@^1.2.7, get-intrinsic@^1.3.0:
+get-intrinsic@^1.2.4, get-intrinsic@^1.2.6, get-intrinsic@^1.2.7:
   version "1.3.0"
   resolved "https://registry.yarnpkg.com/get-intrinsic/-/get-intrinsic-1.3.0.tgz#743f0e3b6964a93a5491ed1bffaae054d7f98d01"
   integrity sha512-9fSjSaos/fRIVIp+xSJlE6lfwhES7LNtKaCBIamHsjr2na1BiABJPo0mOjjz8GJDURarmCPGqaiVg5mfjb98CQ==
@@ -6680,6 +6685,25 @@ get-intrinsic@^1.2.4, get-intrinsic@^1.2.5, get-intrinsic@^1.2.6, get-intrinsic@
     gopd "^1.2.0"
     has-symbols "^1.1.0"
     hasown "^2.0.2"
+    math-intrinsics "^1.1.0"
+
+get-intrinsic@^1.2.5, get-intrinsic@^1.3.0:
+  version "1.3.2"
+  resolved "https://registry.yarnpkg.com/get-intrinsic/-/get-intrinsic-1.3.2.tgz#264946a7ec88b09ead215676dd281008a1f19a58"
+  integrity sha512-o5Gl5nl0wVPUgfrwuy7ALBD75jqN3BmAYUmd0+nn5OiRaJByHKuJJBh2VTqny43STuxj3UPsjXnXPzBklwpLYQ==
+  dependencies:
+    async-function "^1.0.0"
+    async-generator-function "^1.0.0"
+    call-bind-apply-helpers "^1.0.2"
+    es-define-property "^1.0.1"
+    es-errors "^1.3.0"
+    es-object-atoms "^1.1.2"
+    function-bind "^1.1.2"
+    generator-function "^2.0.1"
+    get-proto "^1.0.1"
+    gopd "^1.2.0"
+    has-symbols "^1.1.0"
+    hasown "^2.0.4"
     math-intrinsics "^1.1.0"
 
 get-package-type@^0.1.0:
@@ -6994,10 +7018,17 @@ human-signals@^8.0.1:
   resolved "https://registry.yarnpkg.com/human-signals/-/human-signals-8.0.1.tgz#f08bb593b6d1db353933d06156cedec90abe51fb"
   integrity sha512-eKCa6bwnJhvxj14kZk5NCPc6Hb6BdsU9DZcOnmQKSnO1VKrfV0zCvtttPZUsBvjmNDn8rpcJfpwSYnHBjc95MQ==
 
-iconv-lite@0.7.3, iconv-lite@^0.7.3, iconv-lite@~0.7.0:
+iconv-lite@0.7.3:
   version "0.7.3"
   resolved "https://registry.yarnpkg.com/iconv-lite/-/iconv-lite-0.7.3.tgz#84ee12f963e7de50bc01a13e160a078b3b0f415f"
   integrity sha512-IKXpvIzjnC9XTAUbVBcMfGS0EPaIXtW6v+zr+RRp+hqULEpo0owZax6wyRwPOJbWbzjYspQwusTsfVr0ifh4uQ==
+  dependencies:
+    safer-buffer ">= 2.1.2 < 3.0.0"
+
+iconv-lite@^0.7.3, iconv-lite@~0.7.0:
+  version "0.7.4"
+  resolved "https://registry.yarnpkg.com/iconv-lite/-/iconv-lite-0.7.4.tgz#d158bdba5360b9aabfb4c56049d33c23686b539b"
+  integrity sha512-JIWRI772uq3lLY2dGXobofJrNapseScFiTWtnDpC4PP+QnoFjP6AFx0xgTofV5NWnK8U3ZxapTj7HV6jOumurA==
   dependencies:
     safer-buffer ">= 2.1.2 < 3.0.0"
 
