@@ -1540,20 +1540,20 @@
     "@effect/platform-node-shared" "4.2.0"
     undici "^8.14.0"
 
-"@electric-sql/pglite-socket@0.1.3":
-  version "0.1.3"
-  resolved "https://registry.yarnpkg.com/@electric-sql/pglite-socket/-/pglite-socket-0.1.3.tgz#9ae7f44220084cb80d03192c5b32d0c6f7b2cce3"
-  integrity sha512-LAciWM0M1dCL8hlsxu2venbVZcdxema0BtDfpWYVqr+Y468UADw0pFWidhKw1M8sfJ8rdLT71tjMmnirf/IZRQ==
+"@electric-sql/pglite-pgvector@0.1.1":
+  version "0.1.1"
+  resolved "https://registry.yarnpkg.com/@electric-sql/pglite-pgvector/-/pglite-pgvector-0.1.1.tgz#5d815e73b35a9e8048acbf1bfb46c2169b59055b"
+  integrity sha512-9TbcAjBrasPAR1mt80CSZPtFR4aBzfh8SHsCPOF3BHdl9DwSssn8zlZBi0ZfYpO9ExWOsGeqPKh5vjn2a6yeAg==
 
-"@electric-sql/pglite-tools@0.3.3":
-  version "0.3.3"
-  resolved "https://registry.yarnpkg.com/@electric-sql/pglite-tools/-/pglite-tools-0.3.3.tgz#4fdf09dac740f4d3830048342a78a33161a9b202"
-  integrity sha512-AlzLJTRJ8+UFgK8CmxIpyIpJ0+YaFw02IiOSdYrqxwPXdSyeIShz8aa9Tq+tYFXdPwcaMp/Fc80mQZ1dkOQ/wg==
+"@electric-sql/pglite-tools@0.5.1":
+  version "0.5.1"
+  resolved "https://registry.yarnpkg.com/@electric-sql/pglite-tools/-/pglite-tools-0.5.1.tgz#bb451e5a8027fb62df68a863f925fe56eac58f11"
+  integrity sha512-fm+ga6SXBlWfWwR99Zze4lIQtR6htEivxNSzy8A4JoKudkw9pKhvO5nXFGjOi0aYhXhzB3hWE6znCAjHYVlQeA==
 
-"@electric-sql/pglite@0.4.3":
-  version "0.4.3"
-  resolved "https://registry.yarnpkg.com/@electric-sql/pglite/-/pglite-0.4.3.tgz#33ff5f8f4b983200f4e8f524e9063a476e2d2303"
-  integrity sha512-ichuWTgtd4mOM1G4SpyGJa5trT03lWbMypDV0fUXUCXg5hiHqVAz/bZyV68NqmkLB7WcYmj1RMJVSp8HV/v/ZQ==
+"@electric-sql/pglite@0.6.1":
+  version "0.6.1"
+  resolved "https://registry.yarnpkg.com/@electric-sql/pglite/-/pglite-0.6.1.tgz#942a71279bfe5a03d45e47b224696b8a1cc44801"
+  integrity sha512-vdKk6mgzw8uqouCyPa20eNhPafF1OI5LXTvdWBj2plJhDHT2j5ohDdVdZUClJrWwU5MZZB018z68qZec/JmjRw==
 
 "@emnapi/core@2.0.0-beta.2":
   version "2.0.0-beta.2"
@@ -3069,30 +3069,30 @@
     package-manager-detector "1.8.0"
     string-width "^8.2.1"
 
-"@prisma/composer-cli@0.47.0":
-  version "0.47.0"
-  resolved "https://registry.yarnpkg.com/@prisma/composer-cli/-/composer-cli-0.47.0.tgz#b60bb8746bcbfc86d83e20553b76e8c10cd07cdc"
-  integrity sha512-CLIejLa1xQXY2MzMZBUWpoTdLbBV68Dra71hQCNUr1vkj7nTuDcpQliD5ndfzVjmwKmYt4AMg3Yf7xcKAFgc6w==
+"@prisma/composer-cli@0.48.0":
+  version "0.48.0"
+  resolved "https://registry.yarnpkg.com/@prisma/composer-cli/-/composer-cli-0.48.0.tgz#4d049563fc3720e643b11b3b01958beb6140b983"
+  integrity sha512-+T46wTtmnNyBR9ysjw1O16FhSHATuZnpalFzVypqQDoVsqi2P+vOKIh4Te0U+Wd8npdGH2eguCD1NQgRk3xj3g==
   dependencies:
-    "@prisma/composer" "0.47.0"
+    "@prisma/composer" "0.48.0"
     "@prisma/management-api-sdk" "^1.126.0"
     alchemy "2.0.0-beta.88"
     effect "4.2.0"
     esbuild "^0.28.1"
 
-"@prisma/composer-prisma-cloud@0.47.0":
-  version "0.47.0"
-  resolved "https://registry.yarnpkg.com/@prisma/composer-prisma-cloud/-/composer-prisma-cloud-0.47.0.tgz#9177759bd789cf704d8b9664a87f1887d70a0edc"
-  integrity sha512-VuzgxqayVkFTobrav2/MsuPvXC3RWeKpZrxb+BfnX+86H2mM3f/pUdaWA8SL4Effke+6bj77gmQROQzqSh5htQ==
+"@prisma/composer-prisma-cloud@0.48.0":
+  version "0.48.0"
+  resolved "https://registry.yarnpkg.com/@prisma/composer-prisma-cloud/-/composer-prisma-cloud-0.48.0.tgz#eb5f3163b1db7a7dd67fa2ad3f9c24bdaf3a9979"
+  integrity sha512-eaBiejNzLCnny+edsu5hoTiPEDIC2fn84Lw3WxF/Bh+faS4SxEe7LT2G7RPcUSpRLxgrNxARUKQgg6rNS+wOcA==
   dependencies:
     "@distilled.cloud/core" "1.0.0-rc.24"
     "@distilled.cloud/prisma" "1.0.0-rc.24"
     "@effect/platform-bun" "4.2.0"
     "@effect/platform-node" "4.2.0"
     "@effect/platform-node-shared" "4.2.0"
-    "@prisma/composer" "0.47.0"
-    "@prisma/compute-sdk" "0.53.0"
-    "@prisma/dev" "^0.25.2"
+    "@prisma/composer" "0.48.0"
+    "@prisma/compute-sdk" "0.54.0"
+    "@prisma/dev" "^0.27.1"
     "@prisma/management-api-sdk" "^1.126.0"
     "@prisma/orm-toolchain" "8.0.1"
     "@standard-schema/spec" "^1.1.0"
@@ -3103,10 +3103,10 @@
     pathe "^2.0.3"
     tsdown "^0.22.7"
 
-"@prisma/composer@0.47.0":
-  version "0.47.0"
-  resolved "https://registry.yarnpkg.com/@prisma/composer/-/composer-0.47.0.tgz#b5fa4ffeb62bd4739e8c4ed8d2f5f9d9f669401d"
-  integrity sha512-V+2XAeWfgObHtkXaKv2GLjRd0Js9NJB02pO+hTekuzZc0VN3X/9kDMOkTFngCUPtfcQrh7xJZ1mqvagsBPWz0w==
+"@prisma/composer@0.48.0":
+  version "0.48.0"
+  resolved "https://registry.yarnpkg.com/@prisma/composer/-/composer-0.48.0.tgz#795c2af740784fdd3bf51786ce3a170252fd4455"
+  integrity sha512-SLjitbNxpqzqlm4rJ9zwrPGqL863q5ysNFbmgGDl0rJPwLoFJpU3catO2SkkEBuGULvniauHML5tP5y6UlqWZA==
   dependencies:
     "@prisma/management-api-sdk" "^1.126.0"
     "@standard-schema/spec" "^1.1.0"
@@ -3131,23 +3131,31 @@
     ws "^8.20.0"
     yaml "^2.8.2"
 
-"@prisma/debug@7.2.0":
-  version "7.2.0"
-  resolved "https://registry.yarnpkg.com/@prisma/debug/-/debug-7.2.0.tgz#569b1cbc10eb3e8cae798b40075fd11d21f6b533"
-  integrity sha512-YSGTiSlBAVJPzX4ONZmMotL+ozJwQjRmZweQNIq/ER0tQJKJynNkRB3kyvt37eOfsbMCXk3gnLF6J9OJ4QWftw==
-
-"@prisma/dev@^0.25.2":
-  version "0.25.2"
-  resolved "https://registry.yarnpkg.com/@prisma/dev/-/dev-0.25.2.tgz#92f0cf5d7cf121cf0daacbec0bffd8b78dda9925"
-  integrity sha512-igVDlzGSEd/bGutlkh3fXHqXlOkaIHSt+Vpjdo0BrxJ1/wAlDSyntKLqKVNGr2zy22bLVO3majebWZUKINXwdA==
+"@prisma/compute-sdk@0.54.0":
+  version "0.54.0"
+  resolved "https://registry.yarnpkg.com/@prisma/compute-sdk/-/compute-sdk-0.54.0.tgz#9b09e1c2b02bb50563a7247302c07e45ce1ea02a"
+  integrity sha512-0mfaxFL0qj4q7fQrfXYT8vRPmlm/Pl3oW16fy06PrcnWMEbzBj8OwEOypcH4pSnnVz+7E/YP5G68YT+vHwHU1g==
   dependencies:
-    "@electric-sql/pglite" "0.4.3"
-    "@electric-sql/pglite-socket" "0.1.3"
-    "@electric-sql/pglite-tools" "0.3.3"
-    "@prisma/get-platform" "7.2.0"
-    "@prisma/query-plan-executor" "7.2.0"
+    "@vercel/nft" "1.11.18"
+    better-result "^2.7.0"
+    esbuild "^0.28.2"
+    jiti "^2.7.0"
+    magicast "^0.5.3"
+    picomatch "^4.0.4"
+    tar-stream "^3.1.8"
+    tiny-invariant "1.3.3"
+    ws "^8.20.0"
+    yaml "^2.8.2"
+
+"@prisma/dev@^0.27.1":
+  version "0.27.1"
+  resolved "https://registry.yarnpkg.com/@prisma/dev/-/dev-0.27.1.tgz#b4cba94b542724430eac70ba33e552d65184238f"
+  integrity sha512-or8oHJqJ9Ab4FF0yeHIS+n1B0X1carQCYKMthR2T1dlUxGBxOnD0XevYFLSZimZX33/clhIB2oSTf6AI1KfWyw==
+  dependencies:
+    "@electric-sql/pglite" "0.6.1"
+    "@electric-sql/pglite-pgvector" "0.1.1"
+    "@electric-sql/pglite-tools" "0.5.1"
     "@prisma/streams-local" "0.1.11"
-    find-my-way "9.7.0"
     foreground-child "3.3.1"
     get-port-please "3.2.0"
     pathe "2.0.3"
@@ -3156,13 +3164,6 @@
     std-env "3.10.0"
     valibot "1.4.2"
     zeptomatch "2.1.0"
-
-"@prisma/get-platform@7.2.0":
-  version "7.2.0"
-  resolved "https://registry.yarnpkg.com/@prisma/get-platform/-/get-platform-7.2.0.tgz#b3a92db68de6a76e840e61d2f26659aa9f915e3e"
-  integrity sha512-k1V0l0Td1732EHpAfi2eySTezyllok9dXb6UQanajkJQzPUGi3vO2z7jdkz67SypFTdmbnyGYxvEvYZdZsMAVA==
-  dependencies:
-    "@prisma/debug" "7.2.0"
 
 "@prisma/instrumentation@^7.0.0":
   version "7.10.1"
@@ -3259,11 +3260,6 @@
   version "4.17.0-16.27eb2449f178cd9fe1a4b892d732cc4795f75085"
   resolved "https://registry.yarnpkg.com/@prisma/prisma-fmt-wasm/-/prisma-fmt-wasm-4.17.0-16.27eb2449f178cd9fe1a4b892d732cc4795f75085.tgz#030f8a4448892c345b3c5c0558ca0ebf4642f3de"
   integrity sha512-zYz3rFwPB82mVlHGknAPdnSY/a308dhPOblxQLcZgZTDRtDXOE1MgxoRAys+jekwR4/bm3+rZDPs1xsFMsPZig==
-
-"@prisma/query-plan-executor@7.2.0":
-  version "7.2.0"
-  resolved "https://registry.yarnpkg.com/@prisma/query-plan-executor/-/query-plan-executor-7.2.0.tgz#00b218d78066957f25ccae0954bbef708396cc9f"
-  integrity sha512-EOZmNzcV8uJ0mae3DhTsiHgoNCuu1J9mULQpGCh62zN3PxPTd+qI9tJvk5jOst8WHKQNwJWR3b39t0XvfBB0WQ==
 
 "@prisma/streams-local@0.1.11":
   version "0.1.11"
@@ -6172,11 +6168,6 @@ extend-shallow@^2.0.1:
   dependencies:
     is-extendable "^0.1.0"
 
-fast-decode-uri-component@^1.0.1:
-  version "1.0.1"
-  resolved "https://registry.yarnpkg.com/fast-decode-uri-component/-/fast-decode-uri-component-1.0.1.tgz#46f8b6c22b30ff7a81357d4f59abfae938202543"
-  integrity sha512-WKgKWg5eUxvRZGwW8FvfbaH7AXSh2cL+3j5fMGzUMCxWBJ3dV3a7Wz8y2f/uQ0e3B6WmodD3oS54jTQ9HVTIIg==
-
 fast-deep-equal@^3.1.1, fast-deep-equal@^3.1.3, fast-deep-equal@^3.1.5:
   version "3.1.5"
   resolved "https://registry.yarnpkg.com/fast-deep-equal/-/fast-deep-equal-3.1.5.tgz#f6c0eacb056bf6389a851a1a5cb8ea7a2e82f763"
@@ -6201,13 +6192,6 @@ fast-levenshtein@^2.0.6:
   version "2.0.6"
   resolved "https://registry.yarnpkg.com/fast-levenshtein/-/fast-levenshtein-2.0.6.tgz#3d8a5c66883a16a30ca8643e851f19baa7797917"
   integrity sha512-DCXu6Ifhqcks7TZKY3Hxp3y6qphY5SJZmrWMDrKcERSOXWQdMhU9Ig/PYrzyw/ul9jOIyh0N4M0tbC5hodg8dw==
-
-fast-querystring@^1.0.0:
-  version "1.1.2"
-  resolved "https://registry.yarnpkg.com/fast-querystring/-/fast-querystring-1.1.2.tgz#a6d24937b4fc6f791b4ee31dcb6f53aeafb89f53"
-  integrity sha512-g6KuKWmFXc0fID8WWH0jit4g0AGBoJhCkJMb1RmbsSEUNvQ+ZC8D6CUZ+GtF8nMzSPXnhiePyyqqipzNNEnHjg==
-  dependencies:
-    fast-decode-uri-component "^1.0.1"
 
 fast-safe-stringify@^2.1.1:
   version "2.1.1"
@@ -6306,15 +6290,6 @@ find-cache-dir@^3.3.2:
     commondir "^1.0.1"
     make-dir "^3.0.2"
     pkg-dir "^4.1.0"
-
-find-my-way@9.7.0:
-  version "9.7.0"
-  resolved "https://registry.yarnpkg.com/find-my-way/-/find-my-way-9.7.0.tgz#e33ea02bcaf4199a24eea3faa9926985dee4de58"
-  integrity sha512-f2JHn75x2JlwUwLenZypgczR7YWMb/uO9BvUXtus+JMgkbIkLADd38cI4EiV+OQqrGo1Zlq6V8wnqMJ8e62wUQ==
-  dependencies:
-    fast-deep-equal "^3.1.3"
-    fast-querystring "^1.0.0"
-    safe-regex2 "^5.0.0"
 
 find-package-json@^1.2.0:
   version "1.2.0"
@@ -9096,16 +9071,16 @@ pretty-ms@^9.2.0:
   dependencies:
     parse-ms "^4.0.0"
 
-prisma@8.0.1:
-  version "8.0.1"
-  resolved "https://registry.yarnpkg.com/prisma/-/prisma-8.0.1.tgz#3fddf6feee320aeff1a8dd4c5a4685fbe88a276e"
-  integrity sha512-rGuenjbyJjx+DMjsPMt7JFO4T5tJZpxfJtJ9pjRZvqiuChHF6G2zvh4Fr+AmOYiRQh4sQtTyefaJsSMinRVmHw==
+prisma@8.0.2:
+  version "8.0.2"
+  resolved "https://registry.yarnpkg.com/prisma/-/prisma-8.0.2.tgz#9524b70f634eb68acc784bf231503d88245e1353"
+  integrity sha512-fvv2jjDHsUXS4YfcZ4vYUcdzBBkOLlQ0q/tjEgEPmUTKLGCq4/7IYrAKmX8vOO+IZyy7DtvbCuhdlu5Oe64nfg==
   dependencies:
     "@manypkg/tools" "^2.1.2"
     "@prisma/cli-engine" "0.12.5"
-    "@prisma/composer" "0.47.0"
-    "@prisma/composer-cli" "0.47.0"
-    "@prisma/composer-prisma-cloud" "0.47.0"
+    "@prisma/composer" "0.48.0"
+    "@prisma/composer-cli" "0.48.0"
+    "@prisma/composer-prisma-cloud" "0.48.0"
     "@prisma/compute-sdk" "0.53.0"
     "@prisma/management-api-sdk" "^1.126.0"
     "@prisma/orm-family-sql" "8.0.1"
@@ -9461,11 +9436,6 @@ resolve@^2.0.0-next.6:
     path-parse "^1.0.7"
     supports-preserve-symlinks-flag "^1.0.0"
 
-ret@~0.5.0:
-  version "0.5.1"
-  resolved "https://registry.yarnpkg.com/ret/-/ret-0.5.1.tgz#9e12a43baa4ec7417ea62295ad121e16e17d21eb"
-  integrity sha512-Z/nyvABwcRnRD2mMP7Kz6G1dFZZqX1mNErOnxF42OCQKE07b9k9hK9SQxHL3LFEZUdzQaLM4dId1E/E6Vm4WhA==
-
 retry@^0.12.0:
   version "0.12.0"
   resolved "https://registry.yarnpkg.com/retry/-/retry-0.12.0.tgz#1b42a6266a21f07421d1b0b54b7dc167b01c013b"
@@ -9636,13 +9606,6 @@ safe-regex-test@^1.1.0:
     call-bound "^1.0.2"
     es-errors "^1.3.0"
     is-regex "^1.2.1"
-
-safe-regex2@^5.0.0:
-  version "5.1.2"
-  resolved "https://registry.yarnpkg.com/safe-regex2/-/safe-regex2-5.1.2.tgz#23388c1ad8b2e44bacdf764dab0b8f510e9ffe83"
-  integrity sha512-tAtCGFPPP02VroDVzp4daGi6bC7jWG+41D47GKf18FeH/ubvKQHT9VmhAkvtjNOmJwqtApzWeUpEhkyEYULvmw==
-  dependencies:
-    ret "~0.5.0"
 
 safe-stable-stringify@^2.3.1:
   version "2.5.0"
