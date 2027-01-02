@@ -5876,10 +5876,10 @@ eslint-plugin-import@2.32.0:
     string.prototype.trimend "^1.0.9"
     tsconfig-paths "^3.15.0"
 
-eslint-plugin-jest-dom@5.12.8:
-  version "5.12.8"
-  resolved "https://registry.yarnpkg.com/eslint-plugin-jest-dom/-/eslint-plugin-jest-dom-5.12.8.tgz#cf8e13e7e040c8eccce8010642c0baebcc561b88"
-  integrity sha512-hitHg83HSI4Xz//y70QLGEG3SHxtauGqSnOww1CzY9Wwf7ZvbdcYz2bfoeQIgQ3ID9StWiqgrCz9fjDtPZ/E2w==
+eslint-plugin-jest-dom@5.12.10:
+  version "5.12.10"
+  resolved "https://registry.yarnpkg.com/eslint-plugin-jest-dom/-/eslint-plugin-jest-dom-5.12.10.tgz#43283806ea484aa254c970c1fb2f089226ed23ca"
+  integrity sha512-KatnDu22/e+CtmfauPH2nhBp4+1XoQTns4bp3+ngxftogpY1J4Mlu1wqQj+9Ro//tnT5Lwc6ajl//MeiYzXbcA==
   dependencies:
     requireindex "^1.2.0"
 
